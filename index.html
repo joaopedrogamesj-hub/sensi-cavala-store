@@ -52,4 +52,236 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:#888;font-size:13px
 <section id="cliente"><div class="panel"><div><div class="tag">Atendimento Sensi Cavala</div><h2>Precisa de ajuda?</h2><p>Entre no Discord da loja ou fale com o suporte para consultar produtos, tirar dúvidas e receber atendimento.</p></div><a class="btn" href="https://discord.com/" target="_blank" rel="noopener">ABRIR DISCORD</a></div><p class="notice">O botão do Discord está como exemplo. Depois, substitua pelo convite permanente do seu servidor. A área de cliente e o checkout real precisam ser conectados a um sistema de login e pagamento.</p></section>
 </main>
 <footer><div class="wrap foot"><span>© 2026 Sensi Cavala Store</span><span>Loja independente • Não afiliada à Garena ou ao Free Fire.</span></div></footer>
-</body></html>
+<style>
+#loginBox {
+  border: 1px solid #ff2638;
+  border-radius: 18px;
+  background: #121212;
+  color: white;
+  padding: 24px;
+  width: 90%;
+  max-width: 380px;
+}
+#loginBox::backdrop {
+  background: #000c;
+}
+#loginBox input {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  background: #202020;
+  border: 1px solid #444;
+  border-radius: 8px;
+  color: white;
+  font-size: 16px;
+}
+#loginBox button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 13px;
+  background: #ff2638;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+#loginBox [hidden] {
+  display: none !important;
+}
+#loginBox p {
+  overflow-wrap: anywhere;
+}
+</style>
+
+<dialog id="loginBox">
+  <h2>🐎 SENSI CAVALA STORE</h2>
+
+  <div id="authFields">
+    <h3>Área do cliente</h3>
+    <input id="clientName" type="text"
+      placeholder="Nome (para cadastro)"
+      autocomplete="name">
+
+    <input id="clientEmail" type="email"
+      placeholder="Seu e-mail"
+      autocomplete="email">
+
+    <input id="clientPassword" type="password"
+      placeholder="Sua senha"
+      autocomplete="current-password">
+
+    <button id="loginBtn">Entrar</button>
+    <button id="registerBtn">Criar conta</button>
+    <button id="resetBtn">Esqueci minha senha</button>
+  </div>
+
+  <div id="clientProfile" hidden>
+    <h3 id="welcomeClient"></h3>
+    <p id="profileEmail"></p>
+    <p id="verificationStatus"></p>
+    <button id="verifyBtn">Confirmar e-mail</button>
+    <button id="logoutBtn">Sair da conta</button>
+  </div>
+
+  <p id="authMessage" role="status"></p>
+  <button id="closeLogin">Fechar</button>
+</dialog>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail,
+  sendEmailVerification,
+  updateProfile,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDCyvrJCcwgEtm1jFzUUGaFLTODLcYbd0g",
+  authDomain: "sensi-cavala-store.firebaseapp.com",
+  projectId: "sensi-cavala-store",
+  storageBucket: "sensi-cavala-store.firebasestorage.app",
+  messagingSenderId: "229152061041",
+  appId: "1:229152061041:web:0d35e3a7c8d91b49bf0dd0"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+auth.languageCode = "pt-BR";
+
+const el = id => document.getElementById(id);
+const box = el("loginBox");
+
+function message(text) {
+  el("authMessage").textContent = text;
+}
+
+function email() {
+  return el("clientEmail").value.trim();
+}
+
+function password() {
+  return el("clientPassword").value;
+}
+
+const navButton = document.querySelector("nav .btn");
+
+navButton.addEventListener("click", event => {
+  event.preventDefault();
+  message("");
+  box.showModal();
+});
+
+document.querySelectorAll("nav .links a[href='#cliente']")
+.forEach(link => {
+  link.addEventListener("click", event => {
+    event.preventDefault();
+    box.showModal();
+  });
+});
+
+el("closeLogin").onclick = () => {
+  el("clientPassword").value = "";
+  box.close();
+};
+
+el("registerBtn").onclick = async () => {
+  const name = el("clientName").value.trim();
+
+  if (!name || !email() || password().length < 6) {
+    message("Preencha seu nome, e-mail e uma senha de pelo menos 6 caracteres.");
+    return;
+  }
+
+  try {
+    const result = await createUserWithEmailAndPassword(
+      auth, email(), password()
+    );
+
+    await updateProfile(result.user, {
+      displayName: name
+    });
+
+    el("welcomeClient").textContent = "Bem-vindo, " + name;
+    el("clientPassword").value = "";
+
+    await sendEmailVerification(result.user);
+    message("Conta criada! Confira seu e-mail.");
+
+  } catch (error) {
+    message("Não foi possível concluir o cadastro. Confira seus dados.");
+  }
+};
+
+el("loginBtn").onclick = async () => {
+  try {
+    await signInWithEmailAndPassword(
+      auth, email(), password()
+    );
+    el("clientPassword").value = "";
+    message("Login realizado com sucesso!");
+  } catch (error) {
+    message("Não foi possível entrar. Confira seu e-mail e senha.");
+  }
+};
+
+el("resetBtn").onclick = async () => {
+  if (!email()) {
+    message("Digite seu e-mail primeiro.");
+    return;
+  }
+
+  try {
+    await sendPasswordResetEmail(auth, email());
+    message("Se existir uma conta, você receberá um e-mail de recuperação.");
+  } catch (error) {
+    message("Não foi possível solicitar a recuperação.");
+  }
+};
+
+el("verifyBtn").onclick = async () => {
+  try {
+    if (auth.currentUser) {
+      await sendEmailVerification(auth.currentUser);
+      message("Confira sua caixa de e-mail.");
+    }
+  } catch (error) {
+    message("Não foi possível enviar. Tente novamente mais tarde.");
+  }
+};
+
+el("logoutBtn").onclick = async () => {
+  try {
+    await signOut(auth);
+    message("Você saiu da sua conta.");
+  } catch (error) {
+    message("Não foi possível sair.");
+  }
+};
+
+onAuthStateChanged(auth, user => {
+  el("authFields").hidden = !!user;
+  el("clientProfile").hidden = !user;
+  navButton.textContent = user ? "Minha conta" : "Entrar";
+
+  if (user) {
+    el("welcomeClient").textContent =
+      "Bem-vindo, " + (user.displayName || "cliente");
+
+    el("profileEmail").textContent = user.email;
+
+    el("verificationStatus").textContent =
+      user.emailVerified
+      ? "E-mail confirmado"
+      : "E-mail aguardando confirmação";
+
+    el("verifyBtn").hidden = user.emailVerified;
+  }
+});
+</script></body></html>
