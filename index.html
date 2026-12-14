@@ -1,3 +1,4 @@
+ 
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -5,109 +6,472 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
 <title>Sensi Cavala Store</title>
+
 <style>
-:root{--bg:#080808;--panel:#121212;--red:#ff2638;--muted:#a8a8a8;--line:#292929}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#341016 0,transparent 34%),var(--bg);color:#fff;font-family:Arial,Helvetica,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
-header{position:sticky;top:0;z-index:5;background:#090909eF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:1px}.brand b{color:var(--red)}nav .links{display:flex;gap:22px;color:#ddd;font-size:14px}
-.btn{display:inline-block;background:var(--red);color:#fff;padding:13px 19px;border-radius:10px;font-weight:800;border:0;cursor:pointer}.btn.outline{background:transparent;border:1px solid var(--red)}
-.hero{padding:76px 0 58px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}.tag{color:#ff6875;font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:12px}
-h1{font-size:clamp(42px,7vw,76px);line-height:.98;margin:15px 0}h1 span{color:var(--red)}.hero p{color:#c7c7c7;line-height:1.7;max-width:570px}
-.hero-card{background:linear-gradient(145deg,#241014,#101010 65%);border:1px solid #64202a;border-radius:22px;padding:30px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 70px #0008}
-.horse{font-size:74px;filter:drop-shadow(0 0 18px #ff263855)}.hero-card strong{font-size:23px}.hero-card small{color:#bbb;line-height:1.6}
-section{padding:36px 0 54px}.section-title{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}.section-title h2{margin:0;font-size:30px}.section-title p{margin:0;color:var(--muted);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(160deg,#171717,#0e0e0e);border:1px solid var(--line);border-radius:16px;padding:22px}.icon{font-size:28px}.card h3{margin:14px 0 8px}.card p{color:#aaa;line-height:1.55;font-size:14px;min-height:44px}.price{font-size:24px;font-weight:900;margin:18px 0}.price small{font-size:12px;color:#aaa;font-weight:400}
-.feature{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature div{background:#111;border:1px solid var(--line);padding:18px;border-radius:14px}.feature b{display:block;margin:8px 0}.feature span{font-size:13px;color:#aaa;line-height:1.5}
-.panel{background:linear-gradient(120deg,#1c1012,#101010);border:1px solid #512029;border-radius:18px;padding:26px;display:flex;align-items:center;justify-content:space-between;gap:20px}.panel p{color:#bbb;line-height:1.6;margin-bottom:0}
-footer{border-top:1px solid var(--line);padding:28px 0;color:#888;font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.notice{color:#999;font-size:12px;line-height:1.6;margin-top:18px}
-@media(max-width:760px){nav .links{display:none}.hero{grid-template-columns:1fr;padding-top:52px}.grid,.feature{grid-template-columns:1fr}.panel{align-items:flex-start;flex-direction:column}.section-title{align-items:flex-start;flex-direction:column}}
-@media(max-width:650px){html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{font-size:13px} .btn{padding:9px 12px;font-size:12px} .top{margin-bottom:15px} .box,.card{padding:13px} .metric strong{font-size:21px} .grid{gap:9px} .section{margin-top:14px} .nav button{padding:9px;font-size:12px} .field input,.field textarea,.field select{font-size:16px} .wrap{width:94%} nav{height:52px} .brand{font-size:13px} .hero{padding:30px 0 20px;gap:14px} h1{font-size:36px} .hero p{font-size:13px;line-height:1.5} .hero-card{min-height:140px;padding:16px} .horse{font-size:42px} .hero-card strong{font-size:17px} section{padding:20px 0 28px} .section-title h2{font-size:21px} .section-title{gap:7px;margin-bottom:12px} .card p{min-height:0;font-size:12px} .price{font-size:19px;margin:10px 0} .panel{padding:15px} .feature{gap:8px} .feature div{padding:12px} .top h1{font-size:21px} .notice{font-size:11px;padding:9px} .layout main{min-width:0;padding:14px 10px} .side{min-width:0} .layout{grid-template-columns:minmax(0,1fr)} .nav{max-width:100%} }</style>
-</head>
-<body>
-<header><div class="wrap"><nav>
-<div class="brand">🐎 SENSI <b>CAVALA</b> STORE</div>
-<div class="links"><a href="#produtos">Produtos</a><a href="#vantagens">Vantagens</a><a href="#cliente">Área do cliente</a></div>
-<a class="btn outline" href="#cliente">Entrar</a>
-</nav></div></header>
-<main class="wrap">
-<section class="hero">
-<div><div class="tag">Free Fire • Loja gamer</div>
-<h1>JOGUE COM<br><span>SEU ESTILO.</span></h1>
-<p>Configurações personalizadas, layouts de HUD e orientação para melhorar sua experiência no Free Fire. Escolha seu produto e fale com nosso atendimento.</p>
-<a class="btn" href="#produtos">VER PRODUTOS</a></div>
-<div class="hero-card"><div class="horse">🐎</div><div><strong>SENSI CAVALA STORE</strong><br><small>Visual premium • Atendimento organizado • Produtos digitais legítimos</small></div></div>
-</section>
-<section id="produtos"><div class="section-title"><h2>Produtos em destaque</h2><p>Selecione um item para consultar disponibilidade.</p></div>
-<div class="grid">
-<article class="card"><div class="icon">🎯</div><h3>Sensibilidade personalizada</h3><p>Configuração sugerida conforme seu aparelho e sua forma de jogar.</p><div class="price">R$ -- <small>/ consultar</small></div><a class="btn" href="#cliente">Consultar</a></article>
-<article class="card"><div class="icon">📱</div><h3>Layout de HUD</h3><p>Orientação para organizar botões e controles de acordo com sua preferência.</p><div class="price">R$ -- <small>/ consultar</small></div><a class="btn" href="#cliente">Consultar</a></article>
-<article class="card"><div class="icon">🏆</div><h3>Aula e dicas de gameplay</h3><p>Dicas de movimentação, posicionamento e treino para evoluir no jogo.</p><div class="price">R$ -- <small>/ consultar</small></div><a class="btn" href="#cliente">Consultar</a></article>
-</div><p class="notice">Os preços e a disponibilidade serão preenchidos pelo responsável pela loja. Nenhum pagamento é processado nesta versão de demonstração.</p>
-</section>
-<section id="vantagens"><div class="section-title"><h2>Uma loja feita para a comunidade</h2></div>
-<div class="feature"><div>🛡️<b>Compra transparente</b><span>Informações claras sobre cada produto e atendimento antes da compra.</span></div><div>🎟️<b>Suporte organizado</b><span>Atendimento por ticket para dúvidas e acompanhamento de pedidos.</span></div><div>💎<b>Área de clientes</b><span>Espaço para novidades, benefícios e conteúdos exclusivos legítimos.</span></div></div>
-</section>
-<section id="cliente"><div class="panel"><div><div class="tag">Atendimento Sensi Cavala</div><h2>Precisa de ajuda?</h2><p>Entre no Discord da loja ou fale com o suporte para consultar produtos, tirar dúvidas e receber atendimento.</p></div><a class="btn" href="https://discord.com/" target="_blank" rel="noopener">ABRIR DISCORD</a></div><p class="notice">O botão do Discord está como exemplo. Depois, substitua pelo convite permanente do seu servidor. A área de cliente e o checkout real precisam ser conectados a um sistema de login e pagamento.</p></section>
-</main>
-<footer><div class="wrap foot"><span>© 2026 Sensi Cavala Store</span><span>Loja independente • Não afiliada à Garena ou ao Free Fire.</span></div></footer>
-<style>
+:root {
+  --bg:#080808;
+  --panel:#121212;
+  --red:#ff2638;
+  --muted:#a8a8a8;
+  --line:#292929;
+}
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  background:radial-gradient(circle at 80% 0%,#341016 0,transparent 34%),var(--bg);
+  color:#fff;
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+.wrap {
+  width:min(1120px,92%);
+  margin:auto;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:#090909ef;
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px);
+}
+
+nav {
+  height:70px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.brand {
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.brand b { color:var(--red); }
+
+nav .links {
+  display:flex;
+  gap:22px;
+  color:#ddd;
+  font-size:14px;
+}
+
+.btn {
+  display:inline-block;
+  background:var(--red);
+  color:#fff;
+  padding:13px 19px;
+  border-radius:10px;
+  font-weight:800;
+  border:0;
+  cursor:pointer;
+}
+
+.btn.outline {
+  background:transparent;
+  border:1px solid var(--red);
+}
+
+.hero {
+  padding:76px 0 58px;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:32px;
+  align-items:center;
+}
+
+.tag {
+  color:#ff6875;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:12px;
+}
+
+h1 {
+  font-size:clamp(42px,7vw,76px);
+  line-height:.98;
+  margin:15px 0;
+}
+
+h1 span { color:var(--red); }
+
+.hero p {
+  color:#c7c7c7;
+  line-height:1.7;
+  max-width:570px;
+}
+
+.hero-card {
+  background:linear-gradient(145deg,#241014,#101010 65%);
+  border:1px solid #64202a;
+  border-radius:22px;
+  padding:30px;
+  min-height:260px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  box-shadow:0 20px 70px #0008;
+}
+
+.horse {
+  font-size:74px;
+  filter:drop-shadow(0 0 18px #ff263855);
+}
+
+.hero-card strong { font-size:23px; }
+
+.hero-card small {
+  color:#bbb;
+  line-height:1.6;
+}
+
+section {
+  padding:36px 0 54px;
+  scroll-margin-top:80px;
+}
+
+.section-title {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:20px;
+  margin-bottom:22px;
+}
+
+.section-title h2 {
+  margin:0;
+  font-size:30px;
+}
+
+.section-title p {
+  margin:0;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.card {
+  background:linear-gradient(160deg,#171717,#0e0e0e);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:22px;
+  overflow-wrap:anywhere;
+}
+
+.icon { font-size:28px; }
+
+.card h3 { margin:14px 0 8px; }
+
+.card p {
+  color:#aaa;
+  line-height:1.55;
+  font-size:14px;
+  min-height:44px;
+}
+
+.price {
+  font-size:24px;
+  font-weight:900;
+  margin:18px 0;
+}
+
+.feature {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.feature div {
+  background:#111;
+  border:1px solid var(--line);
+  padding:18px;
+  border-radius:14px;
+}
+
+.feature b {
+  display:block;
+  margin:8px 0;
+}
+
+.feature span {
+  font-size:13px;
+  color:#aaa;
+  line-height:1.5;
+}
+
+.panel {
+  background:linear-gradient(120deg,#1c1012,#101010);
+  border:1px solid #512029;
+  border-radius:18px;
+  padding:26px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.panel p {
+  color:#bbb;
+  line-height:1.6;
+}
+
+footer {
+  border-top:1px solid var(--line);
+  padding:28px 0;
+  color:#888;
+  font-size:13px;
+}
+
+.foot {
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.notice {
+  color:#999;
+  font-size:12px;
+  line-height:1.6;
+  margin-top:18px;
+}
+
 #loginBox {
-  border: 1px solid #ff2638;
-  border-radius: 18px;
-  background: #121212;
-  color: white;
-  padding: 24px;
-  width: 90%;
-  max-width: 380px;
+  border:1px solid var(--red);
+  border-radius:18px;
+  background:#121212;
+  color:white;
+  padding:24px;
+  width:90%;
+  max-width:380px;
 }
+
 #loginBox::backdrop {
-  background: #000c;
+  background:#000c;
 }
+
 #loginBox input {
-  width: 100%;
-  padding: 13px;
-  margin: 8px 0;
-  background: #202020;
-  border: 1px solid #444;
-  border-radius: 8px;
-  color: white;
-  font-size: 16px;
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  background:#202020;
+  border:1px solid #444;
+  border-radius:8px;
+  color:white;
+  font-size:16px;
 }
+
 #loginBox button {
-  width: 100%;
-  margin-top: 10px;
-  padding: 13px;
-  background: #ff2638;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
+  width:100%;
+  margin-top:10px;
+  padding:13px;
+  background:var(--red);
+  color:white;
+  border:none;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
 }
-#loginBox [hidden] {
-  display: none !important;
+
+[hidden] {
+  display:none !important;
 }
+
 #loginBox p {
-  overflow-wrap: anywhere;
+  overflow-wrap:anywhere;
+}
+
+@media(max-width:760px) {
+  nav .links { display:none; }
+  .hero { grid-template-columns:1fr; }
+  .grid,.feature { grid-template-columns:1fr; }
+  .panel,.section-title {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+}
+
+@media(max-width:650px) {
+  body { font-size:13px; }
+  .wrap { width:94%; }
+  nav { height:52px; }
+  .brand { font-size:13px; }
+  .btn { padding:9px 12px; font-size:12px; }
+  .hero { padding:30px 0 20px; gap:14px; }
+  h1 { font-size:36px; }
+  .hero-card { min-height:140px; padding:16px; }
+  .horse { font-size:42px; }
+  .hero-card strong { font-size:17px; }
+  section { padding:20px 0 28px; }
+  .section-title h2 { font-size:21px; }
+  .card { padding:13px; }
+  .card p { min-height:0; font-size:12px; }
+  .price { font-size:19px; margin:10px 0; }
+  .panel { padding:15px; }
+  .grid,.feature { gap:9px; }
 }
 </style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="brand">
+        🐎 SENSI <b>CAVALA</b> STORE
+      </div>
+
+      <div class="links">
+        <a href="#produtos">Produtos</a>
+        <a href="#vantagens">Vantagens</a>
+        <a href="#cliente">Área do cliente</a>
+      </div>
+
+      <button class="btn outline" id="navButton">
+        Entrar
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <div>
+    <div class="tag">Free Fire • Loja gamer</div>
+
+    <h1>JOGUE COM<br><span>SEU ESTILO.</span></h1>
+
+    <p>
+      Configurações personalizadas, layouts de HUD
+      e orientação para melhorar sua experiência
+      no Free Fire.
+    </p>
+
+    <a class="btn" href="#produtos">
+      VER PRODUTOS
+    </a>
+  </div>
+
+  <div class="hero-card">
+    <div class="horse">🐎</div>
+    <div>
+      <strong>SENSI CAVALA STORE</strong>
+      <br>
+      <small>
+        Visual premium • Atendimento organizado
+        • Produtos digitais legítimos
+      </small>
+    </div>
+  </div>
+</section>
+
+<section id="produtos">
+  <div class="section-title">
+    <h2>Produtos em destaque</h2>
+    <p>Confira nosso catálogo.</p>
+  </div>
+
+  <div class="grid" id="catalogo" aria-live="polite">
+    <p>Carregando produtos...</p>
+  </div>
+
+  <p class="notice">
+    Nenhum pagamento é processado nesta versão
+    de demonstração.
+  </p>
+</section>
+
+<section id="vantagens">
+  <div class="section-title">
+    <h2>Uma loja feita para a comunidade</h2>
+  </div>
+
+  <div class="feature">
+    <div>
+      🛡️
+      <b>Compra transparente</b>
+      <span>Informações claras sobre os produtos.</span>
+    </div>
+
+    <div>
+      🎟️
+      <b>Suporte organizado</b>
+      <span>Atendimento e acompanhamento de pedidos.</span>
+    </div>
+
+    <div>
+      💎
+      <b>Área de clientes</b>
+      <span>Novidades e conteúdos exclusivos.</span>
+    </div>
+  </div>
+</section>
+
+<section id="cliente">
+  <div class="panel">
+    <div>
+      <div class="tag">Atendimento Sensi Cavala</div>
+      <h2>Precisa de ajuda?</h2>
+      <p>Fale com nossa equipe de atendimento.</p>
+    </div>
+
+    <button class="btn" id="supportButton">
+      MINHA CONTA
+    </button>
+  </div>
+
+  <p class="notice">
+    Atendimento pelo Discord em configuração.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Sensi Cavala Store</span>
+    <span>Loja independente • Não afiliada à Garena.</span>
+  </div>
+</footer>
 
 <dialog id="loginBox">
+
   <h2>🐎 SENSI CAVALA STORE</h2>
 
   <div id="authFields">
     <h3>Área do cliente</h3>
-    <input id="clientName" type="text"
+
+    <input id="clientName"
+      type="text"
       placeholder="Nome (para cadastro)"
       autocomplete="name">
 
-    <input id="clientEmail" type="email"
+    <input id="clientEmail"
+      type="email"
       placeholder="Seu e-mail"
       autocomplete="email">
 
-    <input id="clientPassword" type="password"
+    <input id="clientPassword"
+      type="password"
       placeholder="Sua senha"
       autocomplete="current-password">
 
@@ -126,10 +490,13 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:#888;font-size:13px
 
   <p id="authMessage" role="status"></p>
   <button id="closeLogin">Fechar</button>
+
 </dialog>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 
 import {
   getAuth,
@@ -140,7 +507,15 @@ import {
   updateProfile,
   onAuthStateChanged,
   signOut
-} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+}
+from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  onSnapshot
+}
+from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDCyvrJCcwgEtm1jFzUUGaFLTODLcYbd0g",
@@ -153,10 +528,13 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
+
 auth.languageCode = "pt-BR";
 
 const el = id => document.getElementById(id);
 const box = el("loginBox");
+const catalogo = el("catalogo");
 
 function message(text) {
   el("authMessage").textContent = text;
@@ -170,21 +548,13 @@ function password() {
   return el("clientPassword").value;
 }
 
-const navButton = document.querySelector("nav .btn");
-
-navButton.addEventListener("click", event => {
-  event.preventDefault();
+function abrirConta() {
   message("");
-  box.showModal();
-});
+  if (!box.open) box.showModal();
+}
 
-document.querySelectorAll("nav .links a[href='#cliente']")
-.forEach(link => {
-  link.addEventListener("click", event => {
-    event.preventDefault();
-    box.showModal();
-  });
-});
+el("navButton").onclick = abrirConta;
+el("supportButton").onclick = abrirConta;
 
 el("closeLogin").onclick = () => {
   el("clientPassword").value = "";
@@ -192,10 +562,11 @@ el("closeLogin").onclick = () => {
 };
 
 el("registerBtn").onclick = async () => {
+
   const name = el("clientName").value.trim();
 
   if (!name || !email() || password().length < 6) {
-    message("Preencha seu nome, e-mail e uma senha de pelo menos 6 caracteres.");
+    message("Preencha seu nome, e-mail e senha de pelo menos 6 caracteres.");
     return;
   }
 
@@ -212,26 +583,33 @@ el("registerBtn").onclick = async () => {
     el("clientPassword").value = "";
 
     await sendEmailVerification(result.user);
+
     message("Conta criada! Confira seu e-mail.");
 
   } catch (error) {
-    message("Não foi possível concluir o cadastro. Confira seus dados.");
+    message("Não foi possível concluir o cadastro. Se a conta já existir, tente entrar.");
+    console.error(error.code);
   }
 };
 
 el("loginBtn").onclick = async () => {
+
   try {
     await signInWithEmailAndPassword(
       auth, email(), password()
     );
+
     el("clientPassword").value = "";
     message("Login realizado com sucesso!");
+
   } catch (error) {
-    message("Não foi possível entrar. Confira seu e-mail e senha.");
+    message("Confira seu e-mail e senha.");
+    console.error(error.code);
   }
 };
 
 el("resetBtn").onclick = async () => {
+
   if (!email()) {
     message("Digite seu e-mail primeiro.");
     return;
@@ -239,37 +617,48 @@ el("resetBtn").onclick = async () => {
 
   try {
     await sendPasswordResetEmail(auth, email());
+
     message("Se existir uma conta, você receberá um e-mail de recuperação.");
+
   } catch (error) {
     message("Não foi possível solicitar a recuperação.");
   }
 };
 
 el("verifyBtn").onclick = async () => {
+
   try {
     if (auth.currentUser) {
       await sendEmailVerification(auth.currentUser);
       message("Confira sua caixa de e-mail.");
     }
+
   } catch (error) {
-message("Erro: " + error.code);
-}
-      };
+    message("Não foi possível enviar a confirmação.");
+  }
+};
+
 el("logoutBtn").onclick = async () => {
+
   try {
     await signOut(auth);
     message("Você saiu da sua conta.");
+
   } catch (error) {
     message("Não foi possível sair.");
   }
 };
 
 onAuthStateChanged(auth, user => {
+
   el("authFields").hidden = !!user;
   el("clientProfile").hidden = !user;
-  navButton.textContent = user ? "Minha conta" : "Entrar";
+
+  el("navButton").textContent =
+    user ? "Minha conta" : "Entrar";
 
   if (user) {
+
     el("welcomeClient").textContent =
       "Bem-vindo, " + (user.displayName || "cliente");
 
@@ -283,65 +672,97 @@ onAuthStateChanged(auth, user => {
     el("verifyBtn").hidden = user.emailVerified;
   }
 });
- 
-</script>
 
-<script type="module">
+function formatarPreco(valor) {
 
-
-const catalogo = document.querySelector("#produtos .grid");
-
-if (catalogo) {
-  import { getApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import {
-  getFirestore,
-  collection,
-  onSnapshot
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";try {
-    const db = getFirestore(getApp());
-
-    onSnapshot(collection(db, "produtos"), snapshot => {
-      catalogo.replaceChildren();
-
-      if (snapshot.empty) {
-        catalogo.textContent = "Nenhum produto disponível no momento.";
-        return;
-      }
-
-      snapshot.forEach(documento => {
-        const produto = documento.data();
-
-        const card = document.createElement("article");
-        card.className = "card";
-
-        const nome = document.createElement("h3");
-        nome.textContent = produto.nome || "Produto";
-
-        const descricao = document.createElement("p");
-        descricao.textContent = produto.descricao || "";
-
-        const preco = document.createElement("div");
-        preco.className = "price";
-        preco.textContent = Number(produto.preco).toLocaleString("pt-BR", {
-          style: "currency",
-          currency: "BRL"
-        });
-
-        const botao = document.createElement("a");
-        botao.className = "btn";
-        botao.href = "#cliente";
-        botao.textContent = "Consultar";
-
-        card.append(nome, descricao, preco, botao);
-        catalogo.appendChild(card);
-      });
-    }, () => {
-      catalogo.textContent = "Não foi possível carregar os produtos.";
-    });
-  } catch (erro) {
-    console.error(erro);
+  if (
+    valor === null ||
+    valor === undefined ||
+    valor === ""
+  ) {
+    return "Consultar preço";
   }
+
+  const numero = Number(valor);
+
+  if (!Number.isFinite(numero) || numero < 0) {
+    return "Consultar preço";
+  }
+
+  return numero.toLocaleString("pt-BR", {
+    style:"currency",
+    currency:"BRL"
+  });
 }
+
+function mostrarProdutos(snapshot) {
+
+  catalogo.replaceChildren();
+
+  if (snapshot.empty) {
+    catalogo.textContent =
+      "Nenhum produto disponível no momento.";
+    return;
+  }
+
+  snapshot.forEach(documento => {
+
+    const produto = documento.data();
+
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const icone = document.createElement("div");
+    icone.className = "icon";
+    icone.textContent = "🎯";
+
+    const nome = document.createElement("h3");
+    nome.textContent = produto.nome || "Produto";
+
+    const descricao = document.createElement("p");
+    descricao.textContent = produto.descricao || "";
+
+    const preco = document.createElement("div");
+    preco.className = "price";
+    preco.textContent = formatarPreco(produto.preco);
+
+    const botao = document.createElement("button");
+    botao.className = "btn";
+    botao.textContent = "Consultar";
+
+    botao.onclick = () => {
+      abrirConta();
+      message("Atendimento para: " + (produto.nome || "Produto"));
+    };
+
+    card.append(
+      icone,
+      nome,
+      descricao,
+      preco,
+      botao
+    );
+
+    catalogo.appendChild(card);
+  });
+}
+
+onSnapshot(
+  collection(db, "produtos"),
+
+  snapshot => {
+    mostrarProdutos(snapshot);
+  },
+
+  error => {
+    catalogo.textContent =
+      "Não foi possível carregar os produtos. Erro: " + error.code;
+
+    console.error("Erro no catálogo:", error);
+  }
+);
+
 </script>
+
 </body>
 </html>
