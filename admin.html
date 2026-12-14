@@ -103,12 +103,18 @@ el("entrar").onclick = async () => {
 
 el("verificar").onclick = async () => {
   try {
+    if (!auth.currentUser) {
+      el("mensagem").textContent =
+        "Entre com seu e-mail e senha primeiro.";
+      return;
+    }
+
     await sendEmailVerification(auth.currentUser);
     el("mensagem").textContent =
-      "Confira seu e-mail e depois recarregue a página.";
-  } catch {
+      "Confira seu e-mail e depois entre novamente.";
+  } catch (erro) {
     el("mensagem").textContent =
-      "Não foi possível enviar a verificação.";
+      "Erro: " + erro.code;
   }
 };
 
