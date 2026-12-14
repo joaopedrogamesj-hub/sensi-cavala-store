@@ -252,10 +252,9 @@ el("verifyBtn").onclick = async () => {
       message("Confira sua caixa de e-mail.");
     }
   } catch (error) {
-    message("Não foi possível enviar. Tente novamente mais tarde.");
-  }
-};
-
+message("Erro: " + error.code);
+}
+      };
 el("logoutBtn").onclick = async () => {
   try {
     await signOut(auth);
