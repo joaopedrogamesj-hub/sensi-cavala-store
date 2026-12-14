@@ -1,65 +1,194 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Painel Sensi Cavala</title>
+<title>Painel | Sensi Cavala Store</title>
 <style>
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
+  margin: 0;
   background: #090909;
   color: white;
   font-family: Arial, sans-serif;
-  padding: 25px;
+}
+header {
+  padding: 22px;
   text-align: center;
+  background: #141414;
+  border-bottom: 2px solid #ff3333;
 }
-h1 { color: #ff3333; }
+h1 { color: #ff3333; font-size: 25px; }
+h2 { font-size: 20px; }
+p { line-height: 1.5; }
 .card {
-  max-width: 400px;
-  margin: 40px auto;
   background: #171717;
-  padding: 25px;
-  border-radius: 16px;
-  border: 1px solid #ff3333;
+  border: 1px solid #333;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 15px;
 }
-input, button {
-  box-sizing: border-box;
+#login {
+  max-width: 400px;
+  margin: 35px auto;
+}
+main { padding: 15px; max-width: 1000px; margin: auto; }
+input, button, textarea {
   width: 100%;
-  padding: 14px;
-  margin: 8px 0;
+  padding: 13px;
+  margin: 6px 0;
   border-radius: 8px;
-  border: 0;
+  font-size: 15px;
+}
+input, textarea {
+  background: #222;
+  color: white;
+  border: 1px solid #444;
 }
 button {
   background: #d90000;
   color: white;
+  border: 0;
   font-weight: bold;
   cursor: pointer;
 }
+button:disabled { opacity: .5; }
+.secundario { background: #333; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.numero {
+  color: #ff3333;
+  font-size: 24px;
+  font-weight: bold;
+}
+nav {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.item {
+  background: #222;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.status { color: #50df83; }
+small { color: #aaa; }
 </style>
 </head>
 <body>
 
-<h1>🐴 SENSI CAVALA</h1>
-<p>Painel Administrativo</p>
+<header>
+<h1>🐴 SENSI CAVALA STORE</h1>
+<p>Central Administrativa</p>
+</header>
+
+<main>
 
 <div class="card" id="login">
-  <h2>Acesso restrito</h2>
-  <input id="email" type="email" placeholder="E-mail">
-  <input id="senha" type="password" placeholder="Senha">
-  <button id="entrar">ENTRAR</button>
-  <button id="verificar" hidden>Enviar verificação</button>
-  <p id="mensagem"></p>
+<h2>🔒 Acesso restrito</h2>
+<input id="email" type="email" placeholder="E-mail">
+<input id="senha" type="password" placeholder="Senha">
+<button id="entrar">ENTRAR</button>
+<button id="verificar" hidden>Enviar verificação</button>
+<p id="mensagem"></p>
 </div>
 
-<div class="card" id="painel" hidden>
-  <h2>Bem-vindo, administrador!</h2>
-  <p>🟢 Acesso autorizado</p>
-  <p>Gerenciamento da Sensi Cavala Store</p>
-  <button id="sair">SAIR</button>
+<div id="painel" hidden>
+
+<div class="card">
+<h2>Bem-vindo, administrador!</h2>
+<p id="usuario"></p>
+<p class="status">🟢 Acesso autorizado</p>
 </div>
+
+<div class="grid">
+<div class="card">
+<p>🛒 Vendas pagas</p>
+<div class="numero" id="totalVendas">—</div>
+</div>
+<div class="card">
+<p>💰 Faturamento</p>
+<div class="numero" id="faturamento">—</div>
+</div>
+<div class="card">
+<p>📦 Produtos</p>
+<div class="numero" id="totalProdutos">—</div>
+</div>
+<div class="card">
+<p>👥 Clientes</p>
+<div class="numero" id="totalClientes">—</div>
+</div>
+</div>
+
+<nav>
+<button data-aba="produtos">📦 Produtos</button>
+<button data-aba="pedidos">🛒 Pedidos</button>
+<button data-aba="clientes">👥 Clientes</button>
+<button data-aba="pix">💳 Pix</button>
+<button data-aba="discord">🎧 Discord</button>
+<button data-aba="config">⚙️ Configurações</button>
+</nav>
+
+<p id="aviso"></p>
+
+<section class="card aba" id="produtos">
+<h2>Gerenciar produtos</h2>
+<input id="nomeProduto" placeholder="Nome do produto">
+<input id="precoProduto" type="number" min="0.01" step="0.01" placeholder="Preço em reais">
+<input id="promocaoProduto" type="number" min="0.01" step="0.01" placeholder="Preço promocional (opcional)">
+<textarea id="descricaoProduto" placeholder="Descrição"></textarea>
+<button id="salvarProduto">SALVAR PRODUTO</button>
+<button id="cancelarEdicao" class="secundario" hidden>Cancelar edição</button>
+<div id="listaProdutos"></div>
+</section>
+
+<section class="card aba" id="pedidos" hidden>
+<h2>Gerenciar pedidos</h2>
+<div id="listaPedidos"></div>
+</section>
+
+<section class="card aba" id="clientes" hidden>
+<h2>Clientes</h2>
+<div id="listaClientes"></div>
+</section>
+
+<section class="card aba" id="pix" hidden>
+<h2>💳 Pagamentos Pix</h2>
+<p>Integração automática pendente.</p>
+<p>Os pagamentos deverão ser confirmados pelo provedor de pagamentos através de um servidor seguro.</p>
+</section>
+
+<section class="card aba" id="discord" hidden>
+<h2>🎧 Atendimento Discord</h2>
+<input id="linkDiscord" placeholder="Link de convite do Discord">
+<button id="salvarDiscord">SALVAR LINK</button>
+<p>A automação por bot ainda precisa ser integrada.</p>
+</section>
+
+<section class="card aba" id="config" hidden>
+<h2>⚙️ Configurações</h2>
+<p>Loja: Sensi Cavala Store</p>
+<p>Autenticação: Firebase</p>
+<p>Permissão: Administrador</p>
+<button id="atualizar">ATUALIZAR DADOS</button>
+</section>
+
+<button id="sair" class="secundario">SAIR DA CONTA</button>
+
+</div>
+</main>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
 import {
   getAuth,
   signInWithEmailAndPassword,
@@ -67,10 +196,18 @@ import {
   onAuthStateChanged,
   sendEmailVerification
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
 import {
   getFirestore,
   doc,
-  getDoc
+  getDoc,
+  getDocs,
+  collection,
+  addDoc,
+  updateDoc,
+  deleteDoc,
+  setDoc,
+  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -87,8 +224,41 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 const el = id => document.getElementById(id);
 
+let autorizado = false;
+let editando = null;
+
+const dinheiro = valor =>
+  Number(valor || 0).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  });
+
+function aviso(texto) {
+  el("aviso").textContent = texto;
+}
+
+function item(container, titulo, descricao) {
+  const div = document.createElement("div");
+  div.className = "item";
+  const h = document.createElement("strong");
+  h.textContent = titulo;
+  const p = document.createElement("p");
+  p.textContent = descricao;
+  div.append(h, p);
+  container.append(div);
+  return div;
+}
+
+function botao(container, texto, acao) {
+  const b = document.createElement("button");
+  b.textContent = texto;
+  b.onclick = acao;
+  container.append(b);
+}
+
 el("entrar").onclick = async () => {
   try {
+    el("mensagem").textContent = "Entrando...";
     await signInWithEmailAndPassword(
       auth,
       el("email").value.trim(),
@@ -96,29 +266,23 @@ el("entrar").onclick = async () => {
     );
     el("senha").value = "";
   } catch (erro) {
-    el("mensagem").textContent =
-      "Não foi possível entrar. Código: " + (erro.code || "erro desconhecido");
+    el("mensagem").textContent = "Erro: " + erro.code;
   }
 };
 
 el("verificar").onclick = async () => {
   try {
-    if (!auth.currentUser) {
-      el("mensagem").textContent =
-        "Entre com seu e-mail e senha primeiro.";
-      return;
-    }
-
+    if (!auth.currentUser) return;
     await sendEmailVerification(auth.currentUser);
     el("mensagem").textContent =
-      "Confira seu e-mail e depois entre novamente.";
+      "Confira seu e-mail e entre novamente.";
   } catch (erro) {
-    el("mensagem").textContent =
-      "Erro: " + erro.code;
+    el("mensagem").textContent = "Erro: " + erro.code;
   }
 };
 
 onAuthStateChanged(auth, async user => {
+  autorizado = false;
   el("painel").hidden = true;
   el("login").hidden = false;
   el("verificar").hidden = true;
@@ -134,19 +298,24 @@ onAuthStateChanged(auth, async user => {
     }
 
     await user.getIdToken(true);
+    const admin = await getDoc(doc(db, "admins", user.uid));
 
-    const admin = await getDoc(
-      doc(db, "admins", user.uid)
-    );
+    if (auth.currentUser?.uid !== user.uid) return;
 
-    if (admin.exists() && admin.data().role === "admin") {
-      el("login").hidden = true;
-      el("painel").hidden = false;
-      el("mensagem").textContent = "";
-    } else {
+    if (!admin.exists() || admin.data().role !== "admin") {
       await signOut(auth);
       el("mensagem").textContent = "Acesso negado.";
+      return;
     }
+
+    autorizado = true;
+    el("usuario").textContent = user.email;
+    el("login").hidden = true;
+    el("painel").hidden = false;
+    el("mensagem").textContent = "";
+
+    atualizarDados();
+
   } catch {
     await signOut(auth);
     el("mensagem").textContent =
@@ -154,7 +323,204 @@ onAuthStateChanged(auth, async user => {
   }
 });
 
-el("sair").onclick = () => signOut(auth);
+document.querySelectorAll("[data-aba]").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll(".aba").forEach(a => {
+      a.hidden = a.id !== b.dataset.aba;
+    });
+  };
+});
+
+function limparProduto() {
+  editando = null;
+  el("nomeProduto").value = "";
+  el("precoProduto").value = "";
+  el("promocaoProduto").value = "";
+  el("descricaoProduto").value = "";
+  el("cancelarEdicao").hidden = true;
+}
+
+el("cancelarEdicao").onclick = limparProduto;
+
+el("salvarProduto").onclick = async () => {
+  if (!autorizado) return;
+
+  const nome = el("nomeProduto").value.trim();
+  const preco = Number(el("precoProduto").value);
+  const promocao = el("promocaoProduto").value === ""
+    ? null : Number(el("promocaoProduto").value);
+
+  if (!nome || !Number.isFinite(preco) || preco <= 0) {
+    return aviso("Informe nome e preço válido.");
+  }
+
+  if (promocao !== null &&
+      (!Number.isFinite(promocao) || promocao <= 0 || promocao >= preco)) {
+    return aviso("A promoção deve ser menor que o preço normal.");
+  }
+
+  const dados = {
+    nome,
+    preco,
+    promocao,
+    descricao: el("descricaoProduto").value.trim(),
+    atualizadoEm: serverTimestamp()
+  };
+
+  el("salvarProduto").disabled = true;
+
+  try {
+    if (editando) {
+      await updateDoc(doc(db, "produtos", editando), dados);
+    } else {
+      await addDoc(collection(db, "produtos"), dados);
+    }
+    limparProduto();
+    await carregarProdutos();
+    aviso("Produto salvo com sucesso.");
+  } catch (erro) {
+    aviso("Erro ao salvar: " + erro.code);
+  } finally {
+    el("salvarProduto").disabled = false;
+  }
+};
+
+async function carregarProdutos() {
+  const resultado = await getDocs(collection(db, "produtos"));
+  el("totalProdutos").textContent = resultado.size;
+  const lista = el("listaProdutos");
+  lista.replaceChildren();
+
+  resultado.forEach(registro => {
+    const p = registro.data();
+
+    const div = item(lista, p.nome,
+      dinheiro(p.preco) +
+      (p.promocao ? " | Promoção: " + dinheiro(p.promocao) : "")
+    );
+
+    botao(div, "EDITAR", () => {
+      editando = registro.id;
+      el("nomeProduto").value = p.nome;
+      el("precoProduto").value = p.preco;
+      el("promocaoProduto").value = p.promocao ?? "";
+      el("descricaoProduto").value = p.descricao || "";
+      el("cancelarEdicao").hidden = false;
+      el("nomeProduto").focus();
+    });
+
+    botao(div, "EXCLUIR", async () => {
+      if (!autorizado || !confirm("Excluir este produto?")) return;
+
+      try {
+        await deleteDoc(doc(db, "produtos", registro.id));
+        if (editando === registro.id) limparProduto();
+        await carregarProdutos();
+        aviso("Produto excluído.");
+      } catch (erro) {
+        aviso("Erro: " + erro.code);
+      }
+    });
+  });
+
+  if (resultado.empty) {
+    lista.textContent = "Nenhum produto cadastrado.";
+  }
+}
+
+async function carregarPedidos() {
+  const resultado = await getDocs(collection(db, "pedidos"));
+
+  let vendas = 0;
+  let total = 0;
+  const clientes = new Map();
+
+  el("listaPedidos").replaceChildren();
+  el("listaClientes").replaceChildren();
+
+  resultado.forEach(registro => {
+    const p = registro.data();
+
+    if (p.status === "pago") {
+      vendas++;
+      total += Number(p.total) || 0;
+    }
+
+    if (p.email) clientes.set(p.email, p.cliente || "Cliente");
+
+    item(
+      el("listaPedidos"),
+      "Pedido " + registro.id,
+      (p.cliente || "Cliente") + " | " +
+      dinheiro(p.total) + " | " +
+      (p.status || "Sem status")
+    );
+  });
+
+  clientes.forEach((nome, email) => {
+    item(el("listaClientes"), nome, email);
+  });
+
+  el("totalVendas").textContent = vendas;
+  el("faturamento").textContent = dinheiro(total);
+  el("totalClientes").textContent = clientes.size;
+
+  if (resultado.empty) {
+    el("listaPedidos").textContent = "Nenhum pedido registrado.";
+    el("listaClientes").textContent = "Nenhum cliente registrado.";
+  }
+}
+
+el("salvarDiscord").onclick = async () => {
+  if (!autorizado) return;
+
+  const link = el("linkDiscord").value.trim();
+
+  if (!/^https:\/\/(discord\.gg\/|discord\.com\/invite\/)[a-zA-Z0-9-]+\/?$/.test(link)) {
+    return aviso("Informe um convite válido do Discord.");
+  }
+
+  try {
+    await setDoc(doc(db, "configuracoes", "discord"), {
+      link
+    });
+    aviso("Link do Discord salvo.");
+  } catch (erro) {
+    aviso("Erro: " + erro.code);
+  }
+};
+
+async function atualizarDados() {
+  if (!autorizado) return;
+
+  const resultados = await Promise.allSettled([
+    carregarProdutos(),
+    carregarPedidos(),
+    getDoc(doc(db, "configuracoes", "discord")).then(d => {
+      if (d.exists()) el("linkDiscord").value = d.data().link || "";
+    })
+  ]);
+
+  if (resultados.some(r => r.status === "rejected")) {
+    aviso("Alguns dados não puderam ser carregados. Confira as permissões do Firestore.");
+  } else {
+    aviso("Dados atualizados.");
+  }
+}
+
+el("atualizar").onclick = atualizarDados;
+
+el("sair").onclick = async () => {
+  autorizado = false;
+  limparProduto();
+  el("listaProdutos").replaceChildren();
+  el("listaPedidos").replaceChildren();
+  el("listaClientes").replaceChildren();
+  el("usuario").textContent = "";
+  el("mensagem").textContent = "";
+  await signOut(auth);
+  location.reload();
+};
 </script>
 </body>
 </html>
