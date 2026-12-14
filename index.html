@@ -283,4 +283,65 @@ onAuthStateChanged(auth, user => {
     el("verifyBtn").hidden = user.emailVerified;
   }
 });
-</script></body></html>
+ 
+</script>
+
+<script type="module">
+import { getApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const catalogo = document.querySelector("#produtos .grid");
+
+if (catalogo) {
+  try {
+    const db = getFirestore(getApp());
+
+    onSnapshot(collection(db, "produtos"), snapshot => {
+      catalogo.replaceChildren();
+
+      if (snapshot.empty) {
+        catalogo.textContent = "Nenhum produto disponível no momento.";
+        return;
+      }
+
+      snapshot.forEach(documento => {
+        const produto = documento.data();
+
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const nome = document.createElement("h3");
+        nome.textContent = produto.nome || "Produto";
+
+        const descricao = document.createElement("p");
+        descricao.textContent = produto.descricao || "";
+
+        const preco = document.createElement("div");
+        preco.className = "price";
+        preco.textContent = Number(produto.preco).toLocaleString("pt-BR", {
+          style: "currency",
+          currency: "BRL"
+        });
+
+        const botao = document.createElement("a");
+        botao.className = "btn";
+        botao.href = "#cliente";
+        botao.textContent = "Consultar";
+
+        card.append(nome, descricao, preco, botao);
+        catalogo.appendChild(card);
+      });
+    }, () => {
+      catalogo.textContent = "Não foi possível carregar os produtos.";
+    });
+  } catch (erro) {
+    console.error(erro);
+  }
+}
+</script>
+</body>
+</html>
