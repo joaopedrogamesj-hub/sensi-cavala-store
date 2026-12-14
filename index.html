@@ -287,17 +287,17 @@ onAuthStateChanged(auth, user => {
 </script>
 
 <script type="module">
-import { getApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import {
-  getFirestore,
-  collection,
-  onSnapshot
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
 
 const catalogo = document.querySelector("#produtos .grid");
 
 if (catalogo) {
-  try {
+  import { getApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";try {
     const db = getFirestore(getApp());
 
     onSnapshot(collection(db, "produtos"), snapshot => {
