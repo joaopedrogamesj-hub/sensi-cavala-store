@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel Sensi Cavala</title>
+<style>
+body {
+  background: #090909;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 25px;
+  text-align: center;
+}
+h1 { color: #ff3333; }
+.card {
+  max-width: 400px;
+  margin: 40px auto;
+  background: #171717;
+  padding: 25px;
+  border-radius: 16px;
+  border: 1px solid #ff3333;
+}
+input, button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 0;
+}
+button {
+  background: #d90000;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>🐴 SENSI CAVALA</h1>
+<p>Painel Administrativo</p>
+
+<div class="card" id="login">
+  <h2>Acesso restrito</h2>
+  <input id="email" type="email" placeholder="E-mail">
+  <input id="senha" type="password" placeholder="Senha">
+  <button id="entrar">ENTRAR</button>
+  <button id="verificar" hidden>Enviar verificação</button>
+  <p id="mensagem"></p>
+</div>
+
+<div class="card" id="painel" hidden>
+  <h2>Bem-vindo, administrador!</h2>
+  <p>🟢 Acesso autorizado</p>
+  <p>Gerenciamento da Sensi Cavala Store</p>
+  <button id="sair">SAIR</button>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  sendEmailVerification
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDCyvrJCcwgEtm1jFzUUGaFLTODLcYbd0",
+  authDomain: "sensi-cavala-store.firebaseapp.com",
+  projectId: "sensi-cavala-store",
+  storageBucket: "sensi-cavala-store.firebasestorage.app",
+  messagingSenderId: "229152061041",
+  appId: "1:229152061041:web:0d35e3a7c8d91b49bf0dd0"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const el = id => document.getElementById(id);
+
+el("entrar").onclick = async () => {
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      el("email").value.trim(),
+      el("senha").value
+    );
+    el("senha").value = "";
+  } catch {
+    el("mensagem").textContent =
+      "Não foi possível entrar. Confira seus dados.";
+  }
+};
+
+el("verificar").onclick = async () => {
+  try {
+    await sendEmailVerification(auth.currentUser);
+    el("mensagem").textContent =
+      "Confira seu e-mail e depois recarregue a página.";
+  } catch {
+    el("mensagem").textContent =
+      "Não foi possível enviar a verificação.";
+  }
+};
+
+onAuthStateChanged(auth, async user => {
+  el("painel").hidden = true;
+  el("login").hidden = false;
+  el("verificar").hidden = true;
+
+  if (!user) return;
+
+  try {
+    if (!user.emailVerified) {
+      el("mensagem").textContent =
+        "Você precisa verificar seu e-mail.";
+      el("verificar").hidden = false;
+      return;
+    }
+
+    await user.getIdToken(true);
+
+    const admin = await getDoc(
+      doc(db, "admins", user.uid)
+    );
+
+    if (admin.exists() && admin.data().role === "admin") {
+      el("login").hidden = true;
+      el("painel").hidden = false;
+      el("mensagem").textContent = "";
+    } else {
+      await signOut(auth);
+      el("mensagem").textContent = "Acesso negado.";
+    }
+  } catch {
+    await signOut(auth);
+    el("mensagem").textContent =
+      "Não foi possível validar seu acesso.";
+  }
+});
+
+el("sair").onclick = () => signOut(auth);
+</script>
+</body>
+</html>
