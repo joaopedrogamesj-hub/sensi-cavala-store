@@ -74,7 +74,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDCyvrJCcwgEtm1jFzUUGaFLTODLcYbd0",
+  apiKey: "AIzaSyDCyvrJCcwgEtm1jFzUUGaFLTODLcYbd0g",
   authDomain: "sensi-cavala-store.firebaseapp.com",
   projectId: "sensi-cavala-store",
   storageBucket: "sensi-cavala-store.firebasestorage.app",
@@ -95,9 +95,9 @@ el("entrar").onclick = async () => {
       el("senha").value
     );
     el("senha").value = "";
-  } catch {
+  } catch (erro) {
     el("mensagem").textContent =
-      "Não foi possível entrar. Confira seus dados.";
+      "Não foi possível entrar. Código: " + (erro.code || "erro desconhecido");
   }
 };
 
