@@ -1,1 +1,47 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkout teste | Sensi Cavala Store</title><style>body{background:#090909;color:white;font:16px Arial;margin:0;padding:24px}main{max-width:440px;margin:auto;background:#151515;border:1px solid #542029;border-radius:20px;padding:24px}h1{color:#ff2638}button,a{display:block;padding:14px;background:#bd1727;color:white;border:0;border-radius:9px;margin:12px 0;font:inherit;text-align:center}button{width:100%;cursor:pointer}small,p{line-height:1.5}strong{font-size:28px}</style><main><h1>🐎 SENSI CAVALA STORE</h1><p>Ambiente de demonstração — não envie dinheiro.</p><h2>Produto digital de teste</h2><strong>R$ 20,00</strong><p id="status" role="status">Aguardando pedido simulado</p><button id="start">Criar pedido de teste</button><button id="approve" hidden>Simular aprovação administrativa</button><button id="redeem" hidden>Resgatar arquivo de demonstração</button><p>Esta página é apenas uma simulação local. Não cria pedidos reais, não confirma Pix e não envia mensagens ao Discord.</p><a href="./">Voltar à loja</a></main><script>const e=id=>document.getElementById(id);e('start').onclick=()=>{e('status').textContent='Pedido de teste criado — aguardando aprovação simulada';e('start').hidden=true;e('approve').hidden=false};e('approve').onclick=()=>{e('status').textContent='Pagamento simulado aprovado';e('approve').hidden=true;e('redeem').hidden=false};e('redeem').onclick=()=>{const url=URL.createObjectURL(new Blob(['Sensi Cavala Store — arquivo de demonstração, sem valor comercial.'],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download='demonstracao.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);e('status').textContent='Arquivo de demonstração resgatado';e('redeem').hidden=true};</script><style>[hidden]{display:none!important}</style></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>Pedido de demonstração | Sensi Cavala Store</title>
+<style>
+:root{color-scheme:dark;--bg:#080808;--panel:#141414;--red:#ed2638;--muted:#aaa;--line:#302126}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:28px 16px;background:radial-gradient(circle at 50% 0,#351016 0,transparent 42%),var(--bg);color:#fff;font:16px/1.6 Arial,Helvetica,sans-serif;display:grid;place-items:center}
+main{width:min(100%,520px);padding:30px;background:linear-gradient(155deg,#1a1415,#101010 70%);border:1px solid #57232b;border-radius:22px;box-shadow:0 24px 80px #0009}
+.brand{font-size:13px;letter-spacing:2px;font-weight:800;color:#ff7883}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.15;margin:10px 0}
+p{color:#c6c6c6}
+.order{padding:16px;margin:22px 0;background:#0b0b0b;border:1px solid var(--line);border-radius:14px}
+.label{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px}
+#orderId{overflow-wrap:anywhere;font-size:14px}
+.status{padding:12px 14px;background:#251b0d;border:1px solid #6a4c20;border-radius:10px;color:#ffd58a}
+a{display:block;text-align:center;text-decoration:none;padding:14px 18px;margin-top:16px;border-radius:10px;font-weight:800}
+.primary{background:var(--red);color:white}
+.secondary{border:1px solid #5b3439;color:#fff}
+.note{font-size:12px;color:#999;margin-top:20px}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">🐎 SENSI CAVALA STORE</div>
+  <h1>Seu pedido foi encaminhado</h1>
+  <p>Esta é a página de acompanhamento da demonstração iniciada pelo Discord.</p>
+  <section class="order">
+    <span class="label">Número do pedido</span>
+    <strong id="orderId">Pedido não informado</strong>
+    <p><span class="label">Produto</span>Remote Android — demonstração</p>
+    <p><span class="label">Valor</span>R$ 20,00 (simulado)</p>
+  </section>
+  <div class="status" role="status">Aguardando a equipe analisar o pedido no Discord.</div>
+  <a class="primary" href="https://discord.com/channels/1582216507453087816/1582316766422372433" target="_blank" rel="noopener noreferrer">Acompanhar atendimento no Discord</a>
+  <a class="secondary" href="./">Voltar à loja</a>
+  <p class="note">Ambiente de demonstração. Não existe cobrança, chave Pix ou entrega real nesta página. A aprovação é feita pela equipe no Discord; esta página não consulta o banco em tempo real.</p>
+</main>
+<script>
+const id = new URLSearchParams(location.search).get("pedido");
+if (id && /^[0-9a-f-]{36}$/i.test(id)) document.getElementById("orderId").textContent = id;
+</script>
+</body>
+</html>
