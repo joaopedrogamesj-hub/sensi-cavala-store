@@ -726,7 +726,7 @@ function mostrarProdutos(snapshot) {
 
     const preco = document.createElement("div");
     preco.className = "price";
-    preco.textContent = "R$ 10,00";
+    preco.textContent = formatarPreco(produto.preco);
 
     const botao = document.createElement("button");
     botao.className = "btn";
