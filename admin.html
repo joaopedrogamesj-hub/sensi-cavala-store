@@ -202,6 +202,15 @@ small { color: #aaa; }
     <li>Habilitar solicitações de saque após confirmação de saldo liquidado.</li>
   </ol>
 </div>
+<div class="item" style="border:1px solid #a66b22">
+<h3>Laboratório financeiro — somente simulação</h3>
+<p>Valores fictícios, locais nesta sessão. Não envia Pix, não altera pedidos, não movimenta dinheiro.</p>
+<p>Saldo de teste: <strong id="simSaldo">R$ 0,00</strong></p>
+<button id="simDepositar" type="button">SIMULAR DEPÓSITO DE R$ 1,00</button>
+<button id="simSacar" type="button" disabled>SIMULAR SAQUE DE R$ 1,00</button>
+<button id="simLimpar" type="button" class="secundario">Reiniciar teste</button>
+<div id="simHistorico" aria-live="polite"></div>
+</div>
 <p class="notice">Esta tela é apenas a estrutura administrativa. Não é uma conta bancária, não guarda dinheiro e não permite depósitos ou saques reais.</p>
 </section>
 
@@ -322,6 +331,9 @@ el("verificar").onclick = async () => {
 
 onAuthStateChanged(auth, async user => {
   autorizado = false;
+  simCentavos = 0;
+  el("simHistorico").replaceChildren();
+  renderSim();
   el("painel").hidden = true;
   el("login").hidden = false;
   el("verificar").hidden = true;
@@ -573,6 +585,23 @@ async function atualizarDados() {
     aviso("Dados atualizados.");
   }
 }
+
+let simCentavos = 0;
+function renderSim() {
+  el("simSaldo").textContent = dinheiro(simCentavos / 100);
+  el("simSacar").disabled = !autorizado || simCentavos < 100;
+}
+function simMovimento(delta) {
+  if (!autorizado || !auth.currentUser || simCentavos + delta < 0) return;
+  simCentavos += delta;
+  const p = document.createElement("p");
+  p.textContent = (delta > 0 ? "Entrada simulada + " : "Saque simulado − ") + dinheiro(Math.abs(delta) / 100);
+  el("simHistorico").prepend(p);
+  renderSim();
+}
+el("simDepositar").onclick = () => simMovimento(100);
+el("simSacar").onclick = () => simMovimento(-100);
+el("simLimpar").onclick = () => { if (!autorizado) return; simCentavos = 0; el("simHistorico").replaceChildren(); renderSim(); };
 
 el("atualizar").onclick = atualizarDados;
 
