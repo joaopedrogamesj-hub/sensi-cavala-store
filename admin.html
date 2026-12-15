@@ -133,6 +133,7 @@ small { color: #aaa; }
 <button data-aba="pedidos">🛒 Pedidos</button>
 <button data-aba="clientes">👥 Clientes</button>
 <button data-aba="pix">💳 Pix</button>
+<button data-aba="carteira">💰 Carteira</button>
 <button data-aba="discord">🎧 Discord</button>
 <button data-aba="config">⚙️ Configurações</button>
 </nav>
@@ -164,6 +165,43 @@ small { color: #aaa; }
 <h2>💳 Pagamentos Pix</h2>
 <p>Integração automática pendente.</p>
 <p>Os pagamentos deverão ser confirmados pelo provedor de pagamentos através de um servidor seguro.</p>
+</section>
+
+<section class="card aba" id="carteira" hidden>
+<h2>💰 Carteira financeira</h2>
+<p class="status">🔒 Área restrita a administradores autenticados.</p>
+<div class="grid">
+  <div class="card">
+    <p>Saldo disponível</p>
+    <div class="numero" style="font-size:18px">Aguardando integração</div>
+    <small>Não há saldo real conectado neste momento.</small>
+  </div>
+  <div class="card">
+    <p>Pagamentos confirmados</p>
+    <div class="numero" style="font-size:18px">Indisponível</div>
+    <small>Será atualizado por notificações verificadas do provedor.</small>
+  </div>
+</div>
+<div class="item">
+  <strong>Solicitações de saque</strong>
+  <p>Indisponíveis até a integração com um provedor de pagamentos que ofereça liquidação e consulta de saldo por API.</p>
+  <button type="button" disabled>SAQUE INDISPONÍVEL</button>
+</div>
+<div class="item">
+  <strong>Histórico financeiro</strong>
+  <p id="walletStatus">Nenhuma movimentação real pode ser exibida. Não registramos pagamentos simulados como dinheiro recebido.</p>
+</div>
+<div class="item">
+  <strong>Próximas etapas</strong>
+  <ol>
+    <li>Configurar a conta comercial do provedor com o responsável legal, se necessário.</li>
+    <li>Guardar credenciais somente no servidor, nunca neste painel.</li>
+    <li>Receber e validar webhooks de pagamento no servidor.</li>
+    <li>Registrar entradas, taxas, estornos e saques com identificadores únicos.</li>
+    <li>Habilitar solicitações de saque após confirmação de saldo liquidado.</li>
+  </ol>
+</div>
+<p class="notice">Esta tela é apenas a estrutura administrativa. Não é uma conta bancária, não guarda dinheiro e não permite depósitos ou saques reais.</p>
 </section>
 
 <section class="card aba" id="discord" hidden>
