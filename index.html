@@ -440,7 +440,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #ff92
   <h2 id="consultName"></h2>
   <p id="consultDescription"></p>
   <p class="price" id="consultPrice"></p>
-  <p>Compras e pagamento Pix em configuração. Para atendimento, use o suporte no Discord.</p>
+  <p>Crie seu pedido e consulte a equipe no Discord. Não envie Pix até receber instruções da equipe.</p><button class="btn" id="criarPedidoReal">Criar pedido</button><p id="statusPedidoReal" aria-live="polite"></p>
   <a class="btn" href="https://discord.com/channels/1582216507453087816" target="_blank" rel="noopener noreferrer">Abrir Discord</a>
   <form method="dialog" style="margin-top:12px"><button class="btn outline">Fechar</button></form>
 </dialog>
@@ -740,6 +740,22 @@ function mostrarProdutos(snapshot) {
       el("consultPrice").textContent = produto.promocao && Number(produto.promocao) > 0 && Number(produto.promocao) < Number(produto.preco)
         ? formatarPreco(produto.promocao) + " (promocional; de " + formatarPreco(produto.preco) + ")"
         : formatarPreco(produto.preco);
+      el("statusPedidoReal").textContent="";
+      const comprar=el("criarPedidoReal");
+      comprar.disabled=false;
+      comprar.onclick=async()=>{
+        if(!auth.currentUser){el("statusPedidoReal").textContent="Entre na sua conta e confirme seu e-mail antes de comprar.";return;}
+        comprar.disabled=true;
+        try{
+          await auth.currentUser.reload();
+          if(!auth.currentUser.emailVerified)throw Error("Confirme seu e-mail.");
+          const token=await auth.currentUser.getIdToken(true);
+          const resposta=await fetch("https://sensi-cavala-bo-production.up.railway.app/api/pedidos",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({produtoId:documento.id}),signal:AbortSignal.timeout(15000)});
+          if(!resposta.ok)throw Error("HTTP "+resposta.status);
+          const pedido=await resposta.json();
+          el("statusPedidoReal").textContent="Pedido "+pedido.id+" | "+formatarPreco(pedido.valor_centavos/100)+" | Aguardando confirmação. Informe o número à equipe no Discord. Não envie dinheiro durante os testes.";
+        }catch(e){el("statusPedidoReal").textContent="Não foi possível criar pedido: "+e.message;comprar.disabled=false;}
+      };
       el("consultBox").showModal();
     };
 
