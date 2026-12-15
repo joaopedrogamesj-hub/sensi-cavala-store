@@ -330,7 +330,28 @@ footer {
   .panel { padding:15px; }
   .grid,.feature { gap:9px; }
 }
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #ff929d;outline-offset:3px} .faq details{background:#141414;border:1px solid #303030;border-radius:12px;padding:15px;margin:10px 0}.faq summary{cursor:pointer;font-weight:700}.faq p{color:#c7c7c7;line-height:1.6}.foot a{text-decoration:underline}.support-actions{display:flex;flex-wrap:wrap;gap:10px}.hero-card .horse{display:none}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-card img{display:none}.hero-card .horse{display:block}}</style>
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #ff929d;outline-offset:3px} .faq details{background:#141414;border:1px solid #303030;border-radius:12px;padding:15px;margin:10px 0}.faq summary{cursor:pointer;font-weight:700}.faq p{color:#c7c7c7;line-height:1.6}.foot a{text-decoration:underline}.support-actions{display:flex;flex-wrap:wrap;gap:10px}.hero-card .horse{display:none}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-card img{display:none}.hero-card .horse{display:block}}
+/* Refinamento visual da loja */
+.wrap{width:min(1120px,90%)}
+.brand{letter-spacing:.6px}
+.btn{background:linear-gradient(135deg,#ff3348,#d90b26);box-shadow:0 5px 18px #e51a3025;transition:transform .18s,box-shadow .18s}
+.btn.outline{background:transparent;box-shadow:none}
+.btn:hover{box-shadow:0 5px 22px #ff263840}
+.btn:active{transform:scale(.98)}
+.hero{position:relative}
+.hero .tag{display:inline-block;padding:7px 11px;border:1px solid #693039;border-radius:30px;background:#251015}
+.hero h1{letter-spacing:-.045em}
+.hero-card{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0,#48121d,#151013 62%,#101010);box-shadow:0 15px 50px #0009,0 0 35px #ff263810}
+.hero-card strong{letter-spacing:.5px}
+.section-title h2{border-left:3px solid var(--red);padding-left:12px}
+#catalogo .card{position:relative;border-color:#39272b;box-shadow:0 8px 22px #0005;transition:transform .2s,border-color .2s}
+#catalogo .card .icon{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid #512029;border-radius:12px;background:#271318}
+#catalogo .card .price{color:#ff6875}
+.feature div{background:linear-gradient(150deg,#1b1517,#111);border-color:#35272a}
+@media(hover:hover){#catalogo .card:hover{transform:translateY(-4px);border-color:#b33b4b}}
+@media(max-width:650px){.wrap{width:90%}nav{height:62px}.hero{padding:36px 0 26px;gap:20px}.hero h1{font-size:clamp(36px,10vw,48px)}.hero p{font-size:14px}.hero-card{padding:20px}.card{padding:18px}.card p{font-size:14px}.grid,.feature{gap:14px}section{padding:25px 0 32px}.btn{min-height:42px;display:inline-flex;align-items:center;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.btn,#catalogo .card{transition:none}.btn:active,#catalogo .card:hover{transform:none}}
+</style>
 </head>
 
 <body>
