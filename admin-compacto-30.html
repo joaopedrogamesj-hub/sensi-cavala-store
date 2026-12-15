@@ -1,0 +1,657 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141414">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cavala Admin">
+<link rel="manifest" href="/admin.webmanifest">
+<link rel="icon" href="/admin-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/admin-icon.svg">
+<title>Painel compacto 30% | Sensi Cavala Store</title>
+<style>
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: #090909;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 22px;
+  text-align: center;
+  background: #141414;
+  border-bottom: 2px solid #ff3333;
+}
+h1 { color: #ff3333; font-size: 25px; }
+h2 { font-size: 20px; }
+p { line-height: 1.5; }
+.card {
+  background: #171717;
+  border: 1px solid #333;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+#login {
+  max-width: 400px;
+  margin: 35px auto;
+}
+main { padding: 15px; max-width: 1000px; margin: auto; }
+input, button, textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 6px 0;
+  border-radius: 8px;
+  font-size: 15px;
+}
+input, textarea {
+  background: #222;
+  color: white;
+  border: 1px solid #444;
+}
+button {
+  background: #d90000;
+  color: white;
+  border: 0;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:disabled { opacity: .5; }
+.secundario { background: #333; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.numero {
+  color: #ff3333;
+  font-size: 24px;
+  font-weight: bold;
+}
+nav {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.item {
+  background: #222;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.status { color: #50df83; }
+small { color: #aaa; }
+header { padding-top: calc(22px + env(safe-area-inset-top)); }
+main { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+input, textarea, button { font-size:16px; min-height:44px; }
+.grid > .card { min-width:0; }
+@media(max-width:380px){.grid .card{padding:12px}.numero{font-size:20px}}
+.asset-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.asset-square{aspect-ratio:1;min-width:0;border:1px dashed #a33a48;border-radius:12px;background:#241418;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;overflow:hidden}.asset-square img{width:80%;max-height:55%;object-fit:contain}.asset-square input{max-width:100%;font-size:12px}.asset-square small{font-size:11px}.asset-square{aspect-ratio:auto;min-height:170px;overflow:visible;gap:6px;padding:10px}.asset-square img{width:76px;height:76px;max-height:none;object-fit:contain}.asset-square input[type=file]{width:100%;min-width:0;padding:5px;margin:2px 0;font-size:12px;min-height:36px}.asset-square input::file-selector-button{font-size:12px;padding:5px;max-width:100%}.asset-square strong{font-size:14px}.asset-square small{line-height:1.35}@media(max-width:650px){body{font-size:14px}main{padding:10px 12px calc(16px + env(safe-area-inset-bottom))}header{padding:calc(12px + env(safe-area-inset-top)) 12px 10px}h1{font-size:21px;margin:8px 0}h2{font-size:18px;margin:8px 0 12px}p{margin:8px 0}.card{padding:14px;margin-bottom:10px}.grid{gap:8px}nav{gap:6px;margin-bottom:12px}input,textarea{padding:9px 10px;margin:4px 0;font-size:16px;min-height:40px}button{padding:9px 10px;margin:4px 0;font-size:14px;min-height:44px}.item{padding:12px;margin:8px 0}.asset-grid{gap:8px;margin:10px 0}.asset-square{min-height:180px}.numero{font-size:21px}#listaProdutos .item button{width:48%;margin-right:2%}}@media(max-width:760px){body{zoom:0.7}}</style>
+</head>
+<body>
+
+<header>
+<h1>🐴 SENSI CAVALA STORE</h1>
+<p>Central Administrativa · Prévia 30% menor</p>
+<button id="instalarAdmin" type="button" class="secundario" style="max-width:300px" hidden>Instalar aplicativo</button>
+<p id="ajudaInstalar" hidden><small>No iPhone, abra no Safari, toque em Compartilhar e escolha Adicionar à Tela de Início.</small></p>
+</header>
+
+<main>
+
+<div class="card" id="login">
+<h2>🔒 Acesso restrito</h2>
+<input id="email" type="email" placeholder="E-mail">
+<input id="senha" type="password" placeholder="Senha">
+<button id="entrar">ENTRAR</button>
+<button id="verificar" hidden>Enviar verificação</button>
+<p id="mensagem"></p>
+</div>
+
+<div id="painel" hidden>
+
+<div class="card">
+<h2>Bem-vindo, administrador!</h2>
+<p id="usuario"></p>
+<p class="status">🟢 Acesso autorizado</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<p>🛒 Vendas pagas</p>
+<div class="numero" id="totalVendas">—</div>
+</div>
+<div class="card">
+<p>💰 Faturamento</p>
+<div class="numero" id="faturamento">—</div>
+</div>
+<div class="card">
+<p>📦 Produtos</p>
+<div class="numero" id="totalProdutos">—</div>
+</div>
+<div class="card">
+<p>👥 Clientes</p>
+<div class="numero" id="totalClientes">—</div>
+</div>
+</div>
+
+<nav>
+<button data-aba="produtos">📦 Produtos</button>
+<button data-aba="pedidos">🛒 Pedidos</button>
+<button data-aba="clientes">👥 Clientes</button>
+<button data-aba="pix">💳 Pix</button>
+<button data-aba="carteira">💰 Carteira</button>
+<button data-aba="discord">🎧 Discord</button>
+<button data-aba="config">⚙️ Configurações</button>
+</nav>
+
+<p id="aviso"></p>
+
+<section class="card aba" id="produtos">
+<h2>Gerenciar produtos</h2>
+<input id="nomeProduto" placeholder="Nome do produto">
+<input id="precoProduto" type="number" min="0.01" step="0.01" placeholder="Preço em reais">
+<input id="promocaoProduto" type="number" min="0.01" step="0.01" placeholder="Preço promocional (opcional)">
+<textarea id="descricaoProduto" placeholder="Descrição"></textarea>
+<div class="asset-grid"><label class="asset-square"><img id="capaPreview" src="Sensi_Cavala_Animado.gif" alt="Capa do produto"><strong>Trocar capa pública</strong><input id="capaProduto" type="file" accept="image/png,image/jpeg,image/webp"></label><div class="asset-square"><strong>🔒 Adicionar arquivo privado</strong><input type="file" disabled aria-label="Arquivo privado indisponível"><small>Envio bloqueado até configurar armazenamento protegido.</small></div></div><button id="salvarProduto">SALVAR PRODUTO</button>
+<button id="cancelarEdicao" class="secundario" hidden>Cancelar edição</button>
+<div id="listaProdutos"></div>
+</section>
+
+<section class="card aba" id="pedidos" hidden>
+<h2>Gerenciar pedidos</h2>
+<div id="listaPedidos"></div>
+<h3>Pedidos de demonstração do Discord</h3><p><small>Dados de teste do PostgreSQL. Não representam pagamentos.</small></p><div id="listaPedidosDemo" aria-live="polite">Aguardando consulta.</div><button id="atualizarDemo" class="secundario">Atualizar pedidos de teste</button>
+</section>
+
+<section class="card aba" id="clientes" hidden>
+<h2>Clientes</h2>
+<div id="listaClientes"></div>
+</section>
+
+<section class="card aba" id="pix" hidden>
+<h2>💳 Pagamentos Pix</h2>
+<p>Integração automática pendente.</p>
+<p>Os pagamentos deverão ser confirmados pelo provedor de pagamentos através de um servidor seguro.</p>
+</section>
+
+<section class="card aba" id="carteira" hidden>
+<h2>💰 Carteira financeira</h2>
+<p class="status">🔒 Área restrita a administradores autenticados.</p>
+<div class="grid">
+  <div class="card">
+    <p>Saldo disponível</p>
+    <div class="numero" style="font-size:18px">Aguardando integração</div>
+    <small>Não há saldo real conectado neste momento.</small>
+  </div>
+  <div class="card">
+    <p>Pagamentos confirmados</p>
+    <div class="numero" style="font-size:18px">Indisponível</div>
+    <small>Será atualizado por notificações verificadas do provedor.</small>
+  </div>
+</div>
+<div class="item">
+  <strong>Solicitações de saque</strong>
+  <p>Indisponíveis até a integração com um provedor de pagamentos que ofereça liquidação e consulta de saldo por API.</p>
+  <button type="button" disabled>SAQUE INDISPONÍVEL</button>
+</div>
+<div class="item">
+  <strong>Histórico financeiro</strong>
+  <p id="walletStatus">Nenhuma movimentação real pode ser exibida. Não registramos pagamentos simulados como dinheiro recebido.</p>
+</div>
+<div class="item">
+  <strong>Próximas etapas</strong>
+  <ol>
+    <li>Configurar a conta comercial do provedor com o responsável legal, se necessário.</li>
+    <li>Guardar credenciais somente no servidor, nunca neste painel.</li>
+    <li>Receber e validar webhooks de pagamento no servidor.</li>
+    <li>Registrar entradas, taxas, estornos e saques com identificadores únicos.</li>
+    <li>Habilitar solicitações de saque após confirmação de saldo liquidado.</li>
+  </ol>
+</div>
+<div class="item" style="border:1px solid #a66b22">
+<h3>Laboratório financeiro — somente simulação</h3>
+<p>Valores fictícios, locais nesta sessão. Não envia Pix, não altera pedidos, não movimenta dinheiro.</p>
+<p>Saldo de teste: <strong id="simSaldo">R$ 0,00</strong></p>
+<button id="simDepositar" type="button">SIMULAR DEPÓSITO DE R$ 1,00</button>
+<button id="simSacar" type="button" disabled>SIMULAR SAQUE DE R$ 1,00</button>
+<button id="simLimpar" type="button" class="secundario">Reiniciar teste</button>
+<div id="simHistorico" aria-live="polite"></div>
+</div>
+<p class="notice">Esta tela é apenas a estrutura administrativa. Não é uma conta bancária, não guarda dinheiro e não permite depósitos ou saques reais.</p>
+</section>
+
+<section class="card aba" id="discord" hidden>
+<h2>🎧 Atendimento Discord</h2>
+<input id="linkDiscord" placeholder="Link de convite do Discord">
+<button id="salvarDiscord">SALVAR LINK</button>
+<p>A automação por bot ainda precisa ser integrada.</p>
+</section>
+
+<section class="card aba" id="config" hidden>
+<h2>⚙️ Configurações</h2>
+<p>Loja: Sensi Cavala Store</p>
+<p>Autenticação: Firebase</p>
+<p>Permissão: Administrador</p>
+<button id="atualizar">ATUALIZAR DADOS</button>
+</section>
+
+<button id="sair" class="secundario">SAIR DA CONTA</button>
+
+</div>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  sendEmailVerification
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  getDocs,
+  collection,
+  addDoc,
+  updateDoc,
+  deleteDoc,
+  setDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDCyvrJCcwgEtm1jFzUUGaFLTODLcYbd0g",
+  authDomain: "sensi-cavala-store.firebaseapp.com",
+  projectId: "sensi-cavala-store",
+  storageBucket: "sensi-cavala-store.firebasestorage.app",
+  messagingSenderId: "229152061041",
+  appId: "1:229152061041:web:0d35e3a7c8d91b49bf0dd0"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const el = id => document.getElementById(id);
+
+let autorizado = false;
+let editando = null;
+
+const dinheiro = valor =>
+  Number(valor || 0).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  });
+
+function aviso(texto) {
+  el("aviso").textContent = texto;
+}
+
+function item(container, titulo, descricao) {
+  const div = document.createElement("div");
+  div.className = "item";
+  const h = document.createElement("strong");
+  h.textContent = titulo;
+  const p = document.createElement("p");
+  p.textContent = descricao;
+  div.append(h, p);
+  container.append(div);
+  return div;
+}
+
+function botao(container, texto, acao) {
+  const b = document.createElement("button");
+  b.textContent = texto;
+  b.onclick = acao;
+  container.append(b);
+}
+
+el("entrar").onclick = async () => {
+  try {
+    el("mensagem").textContent = "Entrando...";
+    await signInWithEmailAndPassword(
+      auth,
+      el("email").value.trim(),
+      el("senha").value
+    );
+    el("senha").value = "";
+  } catch (erro) {
+    el("mensagem").textContent = "Erro: " + erro.code;
+  }
+};
+
+el("verificar").onclick = async () => {
+  try {
+    if (!auth.currentUser) return;
+    await sendEmailVerification(auth.currentUser);
+    el("mensagem").textContent =
+      "Confira seu e-mail e entre novamente.";
+  } catch (erro) {
+    el("mensagem").textContent = "Erro: " + erro.code;
+  }
+};
+
+onAuthStateChanged(auth, async user => {
+  autorizado = false;
+  simCentavos = 0;
+  el("simHistorico").replaceChildren();
+  renderSim();
+  el("painel").hidden = true;
+  el("login").hidden = false;
+  el("verificar").hidden = true;
+
+  if (!user) return;
+
+  try {
+    if (!user.emailVerified) {
+      el("mensagem").textContent =
+        "Você precisa verificar seu e-mail.";
+      el("verificar").hidden = false;
+      return;
+    }
+
+    await user.getIdToken(true);
+    const admin = await getDoc(doc(db, "admins", user.uid));
+
+    if (auth.currentUser?.uid !== user.uid) return;
+
+    if (!admin.exists() || admin.data().role !== "admin") {
+      await signOut(auth);
+      el("mensagem").textContent = "Acesso negado.";
+      return;
+    }
+
+    autorizado = true;
+    el("usuario").textContent = user.email;
+    el("login").hidden = true;
+    el("painel").hidden = false;
+    el("mensagem").textContent = "";
+
+    atualizarDados();
+
+  } catch {
+    await signOut(auth);
+    el("mensagem").textContent =
+      "Não foi possível validar seu acesso.";
+  }
+});
+
+document.querySelectorAll("[data-aba]").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll(".aba").forEach(a => {
+      a.hidden = a.id !== b.dataset.aba;
+    });
+  };
+});
+
+let capaAtual="";let capaPendente=false;const capaInput=el("capaProduto");capaInput.onchange=async()=>{const f=capaInput.files[0];if(!f)return;capaPendente=true;try{if(!["image/png","image/jpeg","image/webp"].includes(f.type)||f.size>5000000)throw Error("Imagem inválida ou maior que 5 MB");const bitmap=await createImageBitmap(f);const c=document.createElement("canvas");c.width=320;c.height=320;const ctx=c.getContext("2d");ctx.fillStyle="#141414";ctx.fillRect(0,0,320,320);const scale=Math.min(320/bitmap.width,320/bitmap.height);ctx.drawImage(bitmap,(320-bitmap.width*scale)/2,(320-bitmap.height*scale)/2,bitmap.width*scale,bitmap.height*scale);bitmap.close();capaAtual=c.toDataURL("image/jpeg",.8);el("capaPreview").src=capaAtual;}catch(e){aviso("Não foi possível preparar a capa: "+e.message);}finally{capaPendente=false;capaInput.value="";}};function limparProduto() {
+  capaAtual="";el("capaPreview").src="Sensi_Cavala_Animado.gif";capaInput.value="";
+  editando = null;
+  el("nomeProduto").value = "";
+  el("precoProduto").value = "";
+  el("promocaoProduto").value = "";
+  el("descricaoProduto").value = "";
+  el("cancelarEdicao").hidden = true;
+}
+
+el("cancelarEdicao").onclick = limparProduto;
+
+el("salvarProduto").onclick = async () => {
+  if (!autorizado) return;
+
+  const nome = el("nomeProduto").value.trim();
+  const preco = Number(el("precoProduto").value);
+  const promocao = el("promocaoProduto").value === ""
+    ? null : Number(el("promocaoProduto").value);
+
+  if (!nome || !Number.isFinite(preco) || preco <= 0) {
+    return aviso("Informe nome e preço válido.");
+  }
+
+  if (promocao !== null &&
+      (!Number.isFinite(promocao) || promocao <= 0 || promocao >= preco)) {
+    return aviso("A promoção deve ser menor que o preço normal.");
+  }
+
+  if(capaPendente)return aviso("Aguarde a preparação da capa.");
+  const dados = {
+    capa: capaAtual,
+    nome,
+    preco,
+    promocao,
+    descricao: el("descricaoProduto").value.trim(),
+    atualizadoEm: serverTimestamp()
+  };
+
+  el("salvarProduto").disabled = true;
+
+  try {
+    if (editando) {
+      await updateDoc(doc(db, "produtos", editando), dados);
+    } else {
+      await addDoc(collection(db, "produtos"), dados);
+    }
+    limparProduto();
+    await carregarProdutos();
+    aviso("Produto salvo com sucesso.");
+  } catch (erro) {
+    aviso("Erro ao salvar: " + erro.code);
+  } finally {
+    el("salvarProduto").disabled = false;
+  }
+};
+
+async function carregarProdutos() {
+  const resultado = await getDocs(collection(db, "produtos"));
+  el("totalProdutos").textContent = resultado.size;
+  const lista = el("listaProdutos");
+  lista.replaceChildren();
+
+  resultado.forEach(registro => {
+    const p = registro.data();
+
+    const div = item(lista, p.nome,
+      dinheiro(p.preco) +
+      (p.promocao ? " | Promoção: " + dinheiro(p.promocao) : "")
+    );
+
+    botao(div, "EDITAR", () => {
+      editando = registro.id;
+      capaAtual=typeof p.capa==="string"&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.capa)?p.capa:"";el("capaPreview").src=capaAtual||"Sensi_Cavala_Animado.gif";
+      el("nomeProduto").value = p.nome;
+      el("precoProduto").value = p.preco;
+      el("promocaoProduto").value = p.promocao ?? "";
+      el("descricaoProduto").value = p.descricao || "";
+      el("cancelarEdicao").hidden = false;
+      el("nomeProduto").focus();
+    });
+
+    botao(div, "EXCLUIR", async () => {
+      if (!autorizado || !confirm("Excluir este produto?")) return;
+
+      try {
+        await deleteDoc(doc(db, "produtos", registro.id));
+        if (editando === registro.id) limparProduto();
+        await carregarProdutos();
+        aviso("Produto excluído.");
+      } catch (erro) {
+        aviso("Erro: " + erro.code);
+      }
+    });
+  });
+
+  if (resultado.empty) {
+    lista.textContent = "Nenhum produto cadastrado.";
+  }
+}
+
+async function carregarPedidos() {
+  const resultado = await getDocs(collection(db, "pedidos"));
+
+  let vendas = 0;
+  let total = 0;
+  const clientes = new Map();
+
+  el("listaPedidos").replaceChildren();
+  el("listaClientes").replaceChildren();
+
+  resultado.forEach(registro => {
+    const p = registro.data();
+
+    if (p.status === "pago") {
+      vendas++;
+      total += Number(p.total) || 0;
+    }
+
+    if (p.email) clientes.set(p.email, p.cliente || "Cliente");
+
+    item(
+      el("listaPedidos"),
+      "Pedido " + registro.id,
+      (p.cliente || "Cliente") + " | " +
+      dinheiro(p.total) + " | " +
+      (p.status || "Sem status")
+    );
+  });
+
+  clientes.forEach((nome, email) => {
+    item(el("listaClientes"), nome, email);
+  });
+
+  el("totalVendas").textContent = vendas;
+  el("faturamento").textContent = dinheiro(total);
+  el("totalClientes").textContent = clientes.size;
+
+  if (resultado.empty) {
+    el("listaPedidos").textContent = "Nenhum pedido registrado.";
+    el("listaClientes").textContent = "Nenhum cliente registrado.";
+  }
+}
+
+el("salvarDiscord").onclick = async () => {
+  if (!autorizado) return;
+
+  const link = el("linkDiscord").value.trim();
+
+  if (!/^https:\/\/(discord\.gg\/|discord\.com\/invite\/)[a-zA-Z0-9-]+\/?$/.test(link)) {
+    return aviso("Informe um convite válido do Discord.");
+  }
+
+  try {
+    await setDoc(doc(db, "configuracoes", "discord"), {
+      link
+    });
+    aviso("Link do Discord salvo.");
+  } catch (erro) {
+    aviso("Erro: " + erro.code);
+  }
+};
+
+async function carregarPedidosDemo() {
+  if (!autorizado || !auth.currentUser) return;
+  const user = auth.currentUser;
+  const lista = el("listaPedidosDemo");
+  lista.textContent = "Consultando PostgreSQL...";
+  try {
+    const token = await user.getIdToken();
+    const resposta = await fetch("https://sensi-cavala-bo-production.up.railway.app/api/demo/pedidos", {
+      headers: { Authorization: "Bearer " + token },
+      cache: "no-store", signal: AbortSignal.timeout(15000)
+    });
+    if (!resposta.ok) throw Error("HTTP " + resposta.status);
+    const dados = await resposta.json();
+    if (dados.mode !== "demo" || !Array.isArray(dados.pedidos)) throw Error("Resposta inválida");
+    if (!autorizado || auth.currentUser?.uid !== user.uid) return;
+    lista.replaceChildren();
+    for (const p of dados.pedidos) {
+      item(lista, "Teste " + p.id, dinheiro(p.valor_centavos / 100) + " simulados | " + p.status + " | " + new Date(p.criado_em).toLocaleString("pt-BR"));
+    }
+    if (!dados.pedidos.length) lista.textContent = "Nenhum pedido de teste registrado.";
+  } catch (e) {
+    if (autorizado && auth.currentUser?.uid === user.uid) lista.textContent = "Não foi possível consultar o servidor de demonstração. " + e.message;
+  }
+}
+el("atualizarDemo").onclick = carregarPedidosDemo;
+
+async function atualizarDados() {
+  if (!autorizado) return;
+
+  const resultados = await Promise.allSettled([
+    carregarProdutos(),
+    carregarPedidos(),
+    carregarPedidosDemo(),
+    getDoc(doc(db, "configuracoes", "discord")).then(d => {
+      if (d.exists()) el("linkDiscord").value = d.data().link || "";
+    })
+  ]);
+
+  if (resultados.some(r => r.status === "rejected")) {
+    aviso("Alguns dados não puderam ser carregados. Confira as permissões do Firestore.");
+  } else {
+    aviso("Dados atualizados.");
+  }
+}
+
+let simCentavos = 0;
+function renderSim() {
+  el("simSaldo").textContent = dinheiro(simCentavos / 100);
+  el("simSacar").disabled = !autorizado || simCentavos < 100;
+}
+function simMovimento(delta) {
+  if (!autorizado || !auth.currentUser || simCentavos + delta < 0) return;
+  simCentavos += delta;
+  const p = document.createElement("p");
+  p.textContent = (delta > 0 ? "Entrada simulada + " : "Saque simulado − ") + dinheiro(Math.abs(delta) / 100);
+  el("simHistorico").prepend(p);
+  renderSim();
+}
+el("simDepositar").onclick = () => simMovimento(100);
+el("simSacar").onclick = () => simMovimento(-100);
+el("simLimpar").onclick = () => { if (!autorizado) return; simCentavos = 0; el("simHistorico").replaceChildren(); renderSim(); };
+
+el("atualizar").onclick = atualizarDados;
+
+el("sair").onclick = async () => {
+  autorizado = false;
+  limparProduto();
+  el("listaProdutos").replaceChildren();
+  el("listaPedidos").replaceChildren();
+  el("listaPedidosDemo").replaceChildren();
+  el("listaClientes").replaceChildren();
+  el("usuario").textContent = "";
+  el("mensagem").textContent = "";
+  await signOut(auth);
+  location.reload();
+};
+</script>
+<script>
+(() => {
+ const button = document.getElementById('instalarAdmin');
+ const help = document.getElementById('ajudaInstalar');
+ if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
+ let promptEvent;
+ if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) help.hidden = false;
+ window.addEventListener('beforeinstallprompt', e => {
+   e.preventDefault(); promptEvent = e; button.hidden = false;
+ });
+ button.addEventListener('click', async () => {
+   if (!promptEvent) return;
+   await promptEvent.prompt(); promptEvent = null; button.hidden = true;
+ });
+ window.addEventListener('appinstalled', () => {button.hidden = true; help.hidden = true;});
+})();
+</script>
+</body>
+</html>
