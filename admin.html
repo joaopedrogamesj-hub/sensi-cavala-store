@@ -93,7 +93,7 @@ main { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
 input, textarea, button { font-size:16px; min-height:44px; }
 .grid > .card { min-width:0; }
 @media(max-width:380px){.grid .card{padding:12px}.numero{font-size:20px}}
-.asset-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.asset-square{aspect-ratio:1;min-width:0;border:1px dashed #a33a48;border-radius:12px;background:#241418;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;overflow:hidden}.asset-square img{width:80%;max-height:55%;object-fit:contain}.asset-square input{max-width:100%;font-size:12px}.asset-square small{font-size:11px}.asset-square{aspect-ratio:auto;min-height:170px;overflow:visible;gap:6px;padding:10px}.asset-square img{width:76px;height:76px;max-height:none;object-fit:contain}.asset-square input[type=file]{width:100%;min-width:0;padding:5px;margin:2px 0;font-size:12px;min-height:36px}.asset-square input::file-selector-button{font-size:12px;padding:5px;max-width:100%}.asset-square strong{font-size:14px}.asset-square small{line-height:1.35}@media(max-width:650px){body{font-size:14px}main{padding:10px 12px calc(16px + env(safe-area-inset-bottom))}header{padding:calc(12px + env(safe-area-inset-top)) 12px 10px}h1{font-size:21px;margin:8px 0}h2{font-size:18px;margin:8px 0 12px}p{margin:8px 0}.card{padding:14px;margin-bottom:10px}.grid{gap:8px}nav{gap:6px;margin-bottom:12px}input,textarea{padding:9px 10px;margin:4px 0;font-size:16px;min-height:40px}button{padding:9px 10px;margin:4px 0;font-size:14px;min-height:44px}.item{padding:12px;margin:8px 0}.asset-grid{gap:8px;margin:10px 0}.asset-square{min-height:180px}.numero{font-size:21px}#listaProdutos .item button{width:48%;margin-right:2%}}@media(max-width:760px){body{zoom:0.7}}</style>
+.asset-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.asset-square{aspect-ratio:1;min-width:0;border:1px dashed #a33a48;border-radius:12px;background:#241418;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;overflow:hidden}.asset-square img{width:80%;max-height:55%;object-fit:contain}.asset-square input{max-width:100%;font-size:12px}.asset-square small{font-size:11px}.asset-square{aspect-ratio:auto;min-height:170px;overflow:visible;gap:6px;padding:10px}.asset-square img{width:76px;height:76px;max-height:none;object-fit:contain}.asset-square input[type=file]{width:100%;min-width:0;padding:5px;margin:2px 0;font-size:12px;min-height:36px}.asset-square input::file-selector-button{font-size:12px;padding:5px;max-width:100%}.asset-square strong{font-size:14px}.asset-square small{line-height:1.35}@media(max-width:650px){body{font-size:14px}main{padding:10px 12px calc(16px + env(safe-area-inset-bottom))}header{padding:calc(12px + env(safe-area-inset-top)) 12px 10px}h1{font-size:21px;margin:8px 0}h2{font-size:18px;margin:8px 0 12px}p{margin:8px 0}.card{padding:14px;margin-bottom:10px}.grid{gap:8px}nav{gap:6px;margin-bottom:12px}input,textarea{padding:9px 10px;margin:4px 0;font-size:16px;min-height:40px}button{padding:9px 10px;margin:4px 0;font-size:14px;min-height:44px}.item{padding:12px;margin:8px 0}.asset-grid{gap:8px;margin:10px 0}.asset-square{min-height:180px}.numero{font-size:21px}#listaProdutos .item button{width:48%;margin-right:2%}}@media(max-width:760px){body{zoom:0.7}}nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}nav button{background:#211518;border:1px solid #78333c;border-radius:14px;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin:0;color:#fff}nav button:hover,nav button:focus-visible{background:#482026;border-color:#ff4545}.nav-icon{font-size:30px}.grid>.card{border:1px solid #78333c;background:#211518;border-radius:14px;text-align:center;min-height:95px}.order-card{border:1px solid #78333c;border-radius:14px;padding:14px;margin:12px 0;background:#211518}.order-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.order-field{background:#151515;border:1px solid #393030;border-radius:9px;padding:10px;overflow-wrap:anywhere}.order-field small{display:block;margin-bottom:6px}.order-id{grid-column:1/-1}.order-group{margin-top:20px}.order-group h3{color:#ff7777}</style>
 </head>
 <body>
 
@@ -143,13 +143,13 @@ input, textarea, button { font-size:16px; min-height:44px; }
 </div>
 
 <nav>
-<button data-aba="produtos">📦 Produtos</button>
-<button data-aba="pedidos">🛒 Pedidos</button>
-<button data-aba="clientes">👥 Clientes</button>
-<button data-aba="pix">💳 Pix</button>
-<button data-aba="carteira">💰 Carteira</button>
-<button data-aba="discord">🎧 Discord</button>
-<button data-aba="config">⚙️ Configurações</button>
+<button data-aba="produtos"><span class="nav-icon">📦</span><span>Produtos</span></button>
+<button data-aba="pedidos"><span class="nav-icon">🛒</span><span>Pedidos</span></button>
+<button data-aba="clientes"><span class="nav-icon">👥</span><span>Clientes</span></button>
+<button data-aba="pix"><span class="nav-icon">💳</span><span>Pix</span></button>
+<button data-aba="carteira"><span class="nav-icon">💰</span><span>Carteira</span></button>
+<button data-aba="discord"><span class="nav-icon">🎧</span><span>Discord</span></button>
+<button data-aba="config"><span class="nav-icon">⚙️</span><span>Configurações</span></button>
 </nav>
 
 <p id="aviso"></p>
@@ -612,16 +612,18 @@ async function carregarPedidosReais(){
  const dados=await resposta.json();
  if(!autorizado||auth.currentUser?.uid!==user.uid)return;
  lista.replaceChildren();
+ const grupos={};for(const [key,label] of [["pendente","🟡 Pendentes"],["aprovado","🟢 Aprovados"],["outros","Outros pedidos"]]){const g=document.createElement("div");g.className="order-group";const h=document.createElement("h3");h.textContent=label;g.append(h);lista.append(g);grupos[key]=g;}
  for(const p of dados.pedidos){
- const linha=document.createElement("div");
- const info=document.createElement("p");info.textContent=p.produto+" | "+dinheiro(p.valor_centavos/100)+" | "+p.status+" | "+p.id;linha.append(info);
+ const linha=document.createElement("div");linha.className="order-card";
+ const campos=document.createElement("div");campos.className="order-fields";
+ for(const [label,value] of [["📦 Produto",p.produto],["💰 Valor",dinheiro(p.valor_centavos/100)],["Status",p.status],["🧾 Pedido",p.id]]){const c=document.createElement("div");c.className="order-field"+(label.includes("Pedido")?" order-id":"");const k=document.createElement("small");k.textContent=label;const v=document.createElement("strong");v.textContent=value;c.append(k,v);campos.append(c);}linha.append(campos);
  if(p.status==="pendente"){
  const b=document.createElement("button");b.textContent="Confirmar pagamento";b.onclick=async()=>{
  if(!confirm("Você verificou o pagamento deste pedido? "+p.id))return;
  b.disabled=true;
  try{const t=await user.getIdToken();const a=await fetch(base+"/aprovar",{method:"POST",headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({id:p.id}),signal:AbortSignal.timeout(15000)});if(!a.ok)throw Error("HTTP "+a.status);await carregarPedidosReais();}catch(e){aviso("Falha na aprovação: "+e.message);b.disabled=false;}
  };linha.append(b);
- }lista.append(linha);
+ }(grupos[p.status]||grupos.outros).append(linha);
  }
  if(!dados.pedidos.length)lista.textContent="Nenhum pedido real registrado.";
  }catch(e){lista.textContent="Falha ao consultar pedidos: "+e.message;}
