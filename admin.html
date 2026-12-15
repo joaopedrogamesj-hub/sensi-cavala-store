@@ -154,6 +154,7 @@ small { color: #aaa; }
 <section class="card aba" id="pedidos" hidden>
 <h2>Gerenciar pedidos</h2>
 <div id="listaPedidos"></div>
+<h3>Pedidos de demonstração do Discord</h3><p><small>Dados de teste do PostgreSQL. Não representam pagamentos.</small></p><div id="listaPedidosDemo" aria-live="polite">Aguardando consulta.</div><button id="atualizarDemo" class="secundario">Atualizar pedidos de teste</button>
 </section>
 
 <section class="card aba" id="clientes" hidden>
@@ -528,12 +529,39 @@ el("salvarDiscord").onclick = async () => {
   }
 };
 
+async function carregarPedidosDemo() {
+  if (!autorizado || !auth.currentUser) return;
+  const user = auth.currentUser;
+  const lista = el("listaPedidosDemo");
+  lista.textContent = "Consultando PostgreSQL...";
+  try {
+    const token = await user.getIdToken();
+    const resposta = await fetch("https://sensi-cavala-bo-production.up.railway.app/api/demo/pedidos", {
+      headers: { Authorization: "Bearer " + token },
+      cache: "no-store", signal: AbortSignal.timeout(15000)
+    });
+    if (!resposta.ok) throw Error("HTTP " + resposta.status);
+    const dados = await resposta.json();
+    if (dados.mode !== "demo" || !Array.isArray(dados.pedidos)) throw Error("Resposta inválida");
+    if (!autorizado || auth.currentUser?.uid !== user.uid) return;
+    lista.replaceChildren();
+    for (const p of dados.pedidos) {
+      item(lista, "Teste " + p.id, dinheiro(p.valor_centavos / 100) + " simulados | " + p.status + " | " + new Date(p.criado_em).toLocaleString("pt-BR"));
+    }
+    if (!dados.pedidos.length) lista.textContent = "Nenhum pedido de teste registrado.";
+  } catch (e) {
+    if (autorizado && auth.currentUser?.uid === user.uid) lista.textContent = "Não foi possível consultar o servidor de demonstração. " + e.message;
+  }
+}
+el("atualizarDemo").onclick = carregarPedidosDemo;
+
 async function atualizarDados() {
   if (!autorizado) return;
 
   const resultados = await Promise.allSettled([
     carregarProdutos(),
     carregarPedidos(),
+    carregarPedidosDemo(),
     getDoc(doc(db, "configuracoes", "discord")).then(d => {
       if (d.exists()) el("linkDiscord").value = d.data().link || "";
     })
@@ -553,6 +581,7 @@ el("sair").onclick = async () => {
   limparProduto();
   el("listaProdutos").replaceChildren();
   el("listaPedidos").replaceChildren();
+  el("listaPedidosDemo").replaceChildren();
   el("listaClientes").replaceChildren();
   el("usuario").textContent = "";
   el("mensagem").textContent = "";
