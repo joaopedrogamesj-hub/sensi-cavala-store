@@ -330,7 +330,7 @@ footer {
   .panel { padding:15px; }
   .grid,.feature { gap:9px; }
 }
-</style>
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #ff929d;outline-offset:3px} .faq details{background:#141414;border:1px solid #303030;border-radius:12px;padding:15px;margin:10px 0}.faq summary{cursor:pointer;font-weight:700}.faq p{color:#c7c7c7;line-height:1.6}.foot a{text-decoration:underline}.support-actions{display:flex;flex-wrap:wrap;gap:10px}.hero-card .horse{display:none}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-card img{display:none}.hero-card .horse{display:block}}</style>
 </head>
 
 <body>
@@ -345,7 +345,7 @@ footer {
       <div class="links">
         <a href="#produtos">Produtos</a>
         <a href="#vantagens">Vantagens</a>
-        <a href="#cliente">Área do cliente</a>
+        <a href="#cliente">Atendimento</a><a href="termos.html">Termos</a>
       </div>
 
       <button class="btn outline" id="navButton">
@@ -422,22 +422,20 @@ footer {
       <p>Fale com nossa equipe de atendimento.</p>
     </div>
 
-    <button class="btn" id="supportButton">
-      MINHA CONTA
-    </button>
+    <div class="support-actions"><a class="btn" href="https://discord.com/channels/1582216507453087816">ABRIR DISCORD</a><button class="btn outline" id="supportButton">MINHA CONTA</button></div>
   </div>
 
   <p class="notice">
-    Atendimento pelo Discord em configuração.
+    Já participa do servidor? Use /suporte para abrir um ticket privado. Não compartilhe senhas ou códigos de acesso.
   </p>
 </section>
 
-</main>
+<section class="faq" id="faq"><div class="section-title"><h2>Perguntas frequentes</h2></div><details><summary>Como solicitar atendimento?</summary><p>Abra o Discord e use /suporte. Explique sua dúvida em um ticket privado.</p></details><details><summary>Posso pagar agora?</summary><p>Não. O catálogo e os pedidos atuais estão em demonstração, sem cobrança real.</p></details><details><summary>Como recuperar minha senha?</summary><p>Abra Minha conta e selecione Esqueci minha senha. Confira seu e-mail.</p></details><details><summary>Onde encontro os termos e a privacidade?</summary><p>Consulte os <a href="termos.html" style="text-decoration:underline">termos de uso e aviso de privacidade</a>.</p></details></section></main>
 
 <footer>
   <div class="wrap foot">
     <span>© 2026 Sensi Cavala Store</span>
-    <span>Loja independente • Não afiliada à Garena.</span>
+    <span>Loja independente • Não afiliada à Garena.</span><a href="termos.html">Termos de uso</a><a href="termos.html#privacidade">Privacidade</a>
   </div>
 </footer>
 
@@ -496,7 +494,7 @@ setTimeout(function(){ const c = document.getElementById("catalogo"); if(c && c.
 <script type="module">
 
 import { initializeApp }
-from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
 import {
   getAuth,
@@ -769,7 +767,7 @@ onSnapshot(
 
   error => {
     catalogo.textContent =
-      "Não foi possível carregar os produtos. Erro: " + error.code;
+      "Não foi possível carregar os produtos. Atualize a página ou procure o suporte.";
 
     console.error("Erro no catálogo:", error);
   }
