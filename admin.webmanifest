@@ -1,0 +1,19 @@
+{
+  "id": "/admin.html",
+  "name": "Sensi Cavala Admin",
+  "short_name": "Cavala Admin",
+  "lang": "pt-BR",
+  "start_url": "/admin.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#090909",
+  "theme_color": "#141414",
+  "icons": [
+    {
+      "src": "/admin-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
