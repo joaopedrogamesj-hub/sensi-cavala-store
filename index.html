@@ -503,10 +503,14 @@ footer {
 
 </dialog>
 
+<script>
+window.addEventListener("error", function(e) { if (e.target && e.target.tagName === "SCRIPT") { const c = document.getElementById("catalogo"); if(c && c.textContent.includes("Carregando")) c.textContent = "Falha ao carregar o sistema. Atualize a página."; } }, true);
+setTimeout(function(){ const c = document.getElementById("catalogo"); if(c && c.textContent.includes("Carregando produtos")) c.textContent = "Não foi possível carregar os produtos. Atualize a página e tente novamente."; }, 15000);
+</script>
 <script type="module">
 
 import { initializeApp }
-from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
 
 import {
   getAuth,
@@ -518,14 +522,14 @@ import {
   onAuthStateChanged,
   signOut
 }
-from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 
 import {
   getFirestore,
   collection,
   onSnapshot
 }
-from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDCyvrJCcwgEtm1jFzUUGaFLTODLcYbd0g",
