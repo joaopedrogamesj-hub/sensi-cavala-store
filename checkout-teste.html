@@ -26,22 +26,22 @@ a{display:block;text-align:center;text-decoration:none;padding:14px 18px;margin-
 <body>
 <main>
   <div class="brand">🐎 SENSI CAVALA STORE</div>
-  <h1>Seu pedido foi encaminhado</h1>
+  <h1>Consulta de pedido de teste</h1>
   <p>Esta é a página de acompanhamento da demonstração iniciada pelo Discord.</p>
   <section class="order">
     <span class="label">Número do pedido</span>
     <strong id="orderId">Pedido não informado</strong>
-    <p><span class="label">Produto</span>Remote Android — demonstração</p>
+    <p><span class="label">Produto</span>Produto digital fictício</p>
     <p><span class="label">Valor</span>R$ 20,00 (simulado)</p>
   </section>
-  <div class="status" role="status">Aguardando a equipe analisar o pedido no Discord.</div>
-  <a class="primary" href="https://discord.com/channels/1582216507453087816/1582316766422372433" target="_blank" rel="noopener noreferrer">Acompanhar atendimento no Discord</a>
+  <div class="status" role="status">O status deve ser consultado no Discord. Esta página não verifica o pedido.</div>
+  <a class="primary" href="https://discord.com/channels/1582216507453087816" target="_blank" rel="noopener noreferrer">Abrir servidor no Discord</a>
   <a class="secondary" href="./">Voltar à loja</a>
-  <p class="note">Ambiente de demonstração. Não existe cobrança, chave Pix ou entrega real nesta página. A aprovação é feita pela equipe no Discord; esta página não consulta o banco em tempo real.</p>
+  <a class="secondary" href="termos.html">Termos e privacidade</a><p class="note">Ambiente de demonstração. Não existe cobrança, chave Pix ou entrega real nesta página. A aprovação é feita pela equipe no Discord; esta página não consulta o banco em tempo real.</p>
 </main>
 <script>
 const id = new URLSearchParams(location.search).get("pedido");
-if (id && /^[0-9a-f-]{36}$/i.test(id)) document.getElementById("orderId").textContent = id;
+if (id && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) document.getElementById("orderId").textContent = id;
 </script>
 </body>
 </html>
