@@ -351,7 +351,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #ff92
 @media(hover:hover){#catalogo .card:hover{transform:translateY(-4px);border-color:#b33b4b}}
 @media(max-width:650px){.wrap{width:90%}nav{height:62px}.hero{padding:36px 0 26px;gap:20px}.hero h1{font-size:clamp(36px,10vw,48px)}.hero p{font-size:14px}.hero-card{padding:20px}.card{padding:18px}.card p{font-size:14px}.grid,.feature{gap:14px}section{padding:25px 0 32px}.btn{min-height:42px;display:inline-flex;align-items:center;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.btn,#catalogo .card{transition:none}.btn:active,#catalogo .card:hover{transform:none}}
-</style>
+.hero-card{background:radial-gradient(ellipse at 50% 30%,#45131c,transparent 70%),#111;border-color:#79303a;box-shadow:0 16px 50px #0009,0 0 24px #ff263815}.hero-card img{filter:drop-shadow(0 0 12px #ff263844)}.btn:not(.outline){background:linear-gradient(135deg,#ff3547,#cf1225);box-shadow:0 5px 18px #ff263824}.card{border-top:2px solid #70242d;box-shadow:0 8px 22px #0004}.section-title h2{border-left:3px solid var(--red);padding-left:12px}.hero-card.force-motion img{display:block!important}.hero-card.force-motion .horse{display:none!important}.hero-card.stop-motion img{display:none!important}.hero-card.stop-motion .horse{display:block!important}#toggleHorse{align-self:flex-start;margin-top:12px}@media(max-width:650px){.wrap{width:92%}.hero{gap:20px}.card{padding:18px}.card p{font-size:14px}.grid,.feature{gap:12px}.btn{min-height:44px}}</style>
 </head>
 
 <body>
@@ -389,7 +389,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #ff92
     <img src="Sensi_Cavala_Animado.gif" alt="Identidade visual da Sensi Cavala Store" style="width:100%;max-width:300px;max-height:190px;object-fit:contain;display:block;margin:0 auto 18px;border-radius:14px;">
     <div class="horse" aria-hidden="true">🐎</div>
     <strong>SENSI CAVALA STORE</strong>
-    <small>Visual premium • Atendimento organizado • Produtos digitais com informações transparentes</small>
+    <small>Visual premium • Atendimento organizado • Produtos digitais com informações transparentes</small><button class="btn outline" type="button" id="toggleHorse">Pausar animação</button>
   </div>
 </section>
 
@@ -796,5 +796,5 @@ onSnapshot(
 
 </script>
 
-</body>
+<script>(()=>{const card=document.querySelector('.hero-card'),button=document.getElementById('toggleHorse');if(!card||!button)return;let active=!matchMedia('(prefers-reduced-motion: reduce)').matches;const render=()=>{card.classList.toggle('force-motion',active);card.classList.toggle('stop-motion',!active);button.textContent=active?'Pausar animação':'Ativar animação';};render();button.addEventListener('click',()=>{active=!active;render();});})();</script></body>
 </html>
