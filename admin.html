@@ -3,7 +3,14 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141414">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cavala Admin">
+<link rel="manifest" href="/admin.webmanifest">
+<link rel="icon" href="/admin-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/admin-icon.svg">
 <title>Painel | Sensi Cavala Store</title>
 <style>
 * { box-sizing: border-box; }
@@ -81,6 +88,11 @@ nav {
 }
 .status { color: #50df83; }
 small { color: #aaa; }
+header { padding-top: calc(22px + env(safe-area-inset-top)); }
+main { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+input, textarea, button { font-size:16px; min-height:44px; }
+.grid > .card { min-width:0; }
+@media(max-width:380px){.grid .card{padding:12px}.numero{font-size:20px}}
 </style>
 </head>
 <body>
@@ -88,6 +100,8 @@ small { color: #aaa; }
 <header>
 <h1>🐴 SENSI CAVALA STORE</h1>
 <p>Central Administrativa</p>
+<button id="instalarAdmin" type="button" class="secundario" style="max-width:300px" hidden>Instalar aplicativo</button>
+<p id="ajudaInstalar" hidden><small>No iPhone, abra no Safari, toque em Compartilhar e escolha Adicionar à Tela de Início.</small></p>
 </header>
 
 <main>
@@ -617,6 +631,23 @@ el("sair").onclick = async () => {
   await signOut(auth);
   location.reload();
 };
+</script>
+<script>
+(() => {
+ const button = document.getElementById('instalarAdmin');
+ const help = document.getElementById('ajudaInstalar');
+ if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
+ let promptEvent;
+ if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) help.hidden = false;
+ window.addEventListener('beforeinstallprompt', e => {
+   e.preventDefault(); promptEvent = e; button.hidden = false;
+ });
+ button.addEventListener('click', async () => {
+   if (!promptEvent) return;
+   await promptEvent.prompt(); promptEvent = null; button.hidden = true;
+ });
+ window.addEventListener('appinstalled', () => {button.hidden = true; help.hidden = true;});
+})();
 </script>
 </body>
 </html>
