@@ -166,7 +166,7 @@ input, textarea, button { font-size:16px; min-height:44px; }
 </section>
 
 <section class="card aba" id="pedidos" hidden>
-<h2>Gerenciar pedidos</h2>
+<h2>Gerenciar pedidos</h2><h3>Pedidos reais — confirmação manual</h3><p>Confirme somente após verificar o recebimento do Pix. Durante testes, não receba dinheiro.</p><div id="listaPedidosReais" aria-live="polite"></div><button id="atualizarReais" class="secundario">Atualizar pedidos reais</button>
 <div id="listaPedidos"></div>
 <h3>Pedidos de demonstração do Discord</h3><p><small>Dados de teste do PostgreSQL. Não representam pagamentos.</small></p><div id="listaPedidosDemo" aria-live="polite">Aguardando consulta.</div><button id="atualizarDemo" class="secundario">Atualizar pedidos de teste</button>
 </section>
@@ -600,6 +600,33 @@ async function carregarPedidosDemo() {
   }
 }
 el("atualizarDemo").onclick = carregarPedidosDemo;
+async function carregarPedidosReais(){
+ if(!autorizado||!auth.currentUser)return;
+ const lista=el("listaPedidosReais"),user=auth.currentUser;
+ lista.textContent="Consultando pedidos...";
+ try{
+ const token=await user.getIdToken();
+ const base="https://sensi-cavala-bo-production.up.railway.app/api/admin/pedidos";
+ const resposta=await fetch(base,{headers:{Authorization:"Bearer "+token},cache:"no-store",signal:AbortSignal.timeout(15000)});
+ if(!resposta.ok)throw Error("HTTP "+resposta.status);
+ const dados=await resposta.json();
+ if(!autorizado||auth.currentUser?.uid!==user.uid)return;
+ lista.replaceChildren();
+ for(const p of dados.pedidos){
+ const linha=document.createElement("div");
+ const info=document.createElement("p");info.textContent=p.produto+" | "+dinheiro(p.valor_centavos/100)+" | "+p.status+" | "+p.id;linha.append(info);
+ if(p.status==="pendente"){
+ const b=document.createElement("button");b.textContent="Confirmar pagamento";b.onclick=async()=>{
+ if(!confirm("Você verificou o pagamento deste pedido? "+p.id))return;
+ b.disabled=true;
+ try{const t=await user.getIdToken();const a=await fetch(base+"/aprovar",{method:"POST",headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({id:p.id}),signal:AbortSignal.timeout(15000)});if(!a.ok)throw Error("HTTP "+a.status);await carregarPedidosReais();}catch(e){aviso("Falha na aprovação: "+e.message);b.disabled=false;}
+ };linha.append(b);
+ }lista.append(linha);
+ }
+ if(!dados.pedidos.length)lista.textContent="Nenhum pedido real registrado.";
+ }catch(e){lista.textContent="Falha ao consultar pedidos: "+e.message;}
+}
+el("atualizarReais").onclick=carregarPedidosReais;
 
 async function atualizarDados() {
   if (!autorizado) return;
@@ -608,6 +635,7 @@ async function atualizarDados() {
     carregarProdutos(),
     carregarPedidos(),
     carregarPedidosDemo(),
+    carregarPedidosReais(),
     getDoc(doc(db, "configuracoes", "discord")).then(d => {
       if (d.exists()) el("linkDiscord").value = d.data().link || "";
     })
