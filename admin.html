@@ -93,7 +93,7 @@ main { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
 input, textarea, button { font-size:16px; min-height:44px; }
 .grid > .card { min-width:0; }
 @media(max-width:380px){.grid .card{padding:12px}.numero{font-size:20px}}
-</style>
+.asset-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.asset-square{aspect-ratio:1;min-width:0;border:1px dashed #a33a48;border-radius:12px;background:#241418;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;overflow:hidden}.asset-square img{width:80%;max-height:55%;object-fit:contain}.asset-square input{max-width:100%;font-size:12px}.asset-square small{font-size:11px}</style>
 </head>
 <body>
 
@@ -160,7 +160,7 @@ input, textarea, button { font-size:16px; min-height:44px; }
 <input id="precoProduto" type="number" min="0.01" step="0.01" placeholder="Preço em reais">
 <input id="promocaoProduto" type="number" min="0.01" step="0.01" placeholder="Preço promocional (opcional)">
 <textarea id="descricaoProduto" placeholder="Descrição"></textarea>
-<button id="salvarProduto">SALVAR PRODUTO</button>
+<div class="asset-grid"><label class="asset-square"><img id="capaPreview" src="Sensi_Cavala_Animado.gif" alt="Capa do produto"><strong>Trocar capa pública</strong><input id="capaProduto" type="file" accept="image/png,image/jpeg,image/webp"></label><div class="asset-square"><strong>🔒 Adicionar arquivo privado</strong><input type="file" disabled aria-label="Arquivo privado indisponível"><small>Envio bloqueado até configurar armazenamento protegido.</small></div></div><button id="salvarProduto">SALVAR PRODUTO</button>
 <button id="cancelarEdicao" class="secundario" hidden>Cancelar edição</button>
 <div id="listaProdutos"></div>
 </section>
@@ -396,7 +396,8 @@ document.querySelectorAll("[data-aba]").forEach(b => {
   };
 });
 
-function limparProduto() {
+let capaAtual="";let capaPendente=false;const capaInput=el("capaProduto");capaInput.onchange=async()=>{const f=capaInput.files[0];if(!f)return;capaPendente=true;try{if(!["image/png","image/jpeg","image/webp"].includes(f.type)||f.size>5000000)throw Error("Imagem inválida ou maior que 5 MB");const bitmap=await createImageBitmap(f);const c=document.createElement("canvas");c.width=320;c.height=320;const ctx=c.getContext("2d");ctx.fillStyle="#141414";ctx.fillRect(0,0,320,320);const scale=Math.min(320/bitmap.width,320/bitmap.height);ctx.drawImage(bitmap,(320-bitmap.width*scale)/2,(320-bitmap.height*scale)/2,bitmap.width*scale,bitmap.height*scale);bitmap.close();capaAtual=c.toDataURL("image/jpeg",.8);el("capaPreview").src=capaAtual;}catch(e){aviso("Não foi possível preparar a capa: "+e.message);}finally{capaPendente=false;capaInput.value="";}};function limparProduto() {
+  capaAtual="";el("capaPreview").src="Sensi_Cavala_Animado.gif";capaInput.value="";
   editando = null;
   el("nomeProduto").value = "";
   el("precoProduto").value = "";
@@ -424,7 +425,9 @@ el("salvarProduto").onclick = async () => {
     return aviso("A promoção deve ser menor que o preço normal.");
   }
 
+  if(capaPendente)return aviso("Aguarde a preparação da capa.");
   const dados = {
+    capa: capaAtual,
     nome,
     preco,
     promocao,
@@ -466,6 +469,7 @@ async function carregarProdutos() {
 
     botao(div, "EDITAR", () => {
       editando = registro.id;
+      capaAtual=typeof p.capa==="string"&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.capa)?p.capa:"";el("capaPreview").src=capaAtual||"Sensi_Cavala_Animado.gif";
       el("nomeProduto").value = p.nome;
       el("precoProduto").value = p.preco;
       el("promocaoProduto").value = p.promocao ?? "";
