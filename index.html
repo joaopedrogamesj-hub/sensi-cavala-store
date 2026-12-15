@@ -131,6 +131,9 @@ h1 span { color:var(--red); }
 }
 
 .hero-card strong { font-size:23px; }
+.hero-card img { object-fit:contain; }
+.price-old { color:#888; text-decoration:line-through; font-size:14px; margin-left:8px; }
+.price-promo { color:#ff6875; }
 
 .hero-card small {
   color:#bbb;
@@ -357,32 +360,15 @@ footer {
 <section class="hero">
   <div>
     <div class="tag">Free Fire • Loja gamer</div>
-
     <h1>JOGUE COM<br><span>SEU ESTILO.</span></h1>
-
-    <p>
-      Configurações personalizadas, layouts de HUD
-      e orientação para melhorar sua experiência
-      no Free Fire.
-    </p>
-
-    <a class="btn" href="#produtos">
-      VER PRODUTOS
-    </a>
+    <p>Configurações personalizadas, layouts de HUD e conteúdos digitais para sua experiência gamer. Confira as informações de cada produto antes de solicitar.</p>
+    <a class="btn" href="#produtos">VER PRODUTOS</a>
   </div>
-
-  <img src="Sensi_Cavala_Animado.gif"
-     alt="Sensi Cavala Store"
-     style="width:100%;max-width:320px;display:block;margin:auto;border-radius:16px;">
-    <div class="horse">🐎</div>
-    <div>
-      <strong>SENSI CAVALA STORE</strong>
-      <br>
-      <small>
-        Visual premium • Atendimento organizado
-        • Produtos digitais legítimos
-      </small>
-    </div>
+  <div class="hero-card">
+    <img src="Sensi_Cavala_Animado.gif" alt="Identidade visual da Sensi Cavala Store" style="width:100%;max-width:300px;max-height:190px;object-fit:contain;display:block;margin:0 auto 18px;border-radius:14px;">
+    <div class="horse" aria-hidden="true">🐎</div>
+    <strong>SENSI CAVALA STORE</strong>
+    <small>Visual premium • Atendimento organizado • Produtos digitais com informações transparentes</small>
   </div>
 </section>
 
@@ -738,7 +724,16 @@ function mostrarProdutos(snapshot) {
 
     const preco = document.createElement("div");
     preco.className = "price";
-    preco.textContent = formatarPreco(produto.preco);
+    if (produto.promocao !== null && produto.promocao !== undefined && Number.isFinite(Number(produto.promocao)) && Number(produto.promocao) > 0 && Number(produto.promocao) < Number(produto.preco)) {
+      preco.classList.add("price-promo");
+      preco.textContent = formatarPreco(produto.promocao);
+      const antigo = document.createElement("span");
+      antigo.className = "price-old";
+      antigo.textContent = formatarPreco(produto.preco);
+      preco.appendChild(antigo);
+    } else {
+      preco.textContent = formatarPreco(produto.preco);
+    }
 
     const botao = document.createElement("button");
     botao.className = "btn";
@@ -747,7 +742,9 @@ function mostrarProdutos(snapshot) {
     botao.onclick = () => {
       el("consultName").textContent = produto.nome || "Produto";
       el("consultDescription").textContent = produto.descricao || "";
-      el("consultPrice").textContent = formatarPreco(produto.preco);
+      el("consultPrice").textContent = produto.promocao && Number(produto.promocao) > 0 && Number(produto.promocao) < Number(produto.preco)
+        ? formatarPreco(produto.promocao) + " (promocional; de " + formatarPreco(produto.preco) + ")"
+        : formatarPreco(produto.preco);
       el("consultBox").showModal();
     };
 
