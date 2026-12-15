@@ -455,6 +455,14 @@ footer {
   </div>
 </footer>
 
+<dialog id="consultBox" style="background:#121212;color:#fff;border:1px solid #512029;border-radius:16px;padding:24px;width:min(420px,90vw)">
+  <h2 id="consultName"></h2>
+  <p id="consultDescription"></p>
+  <p class="price" id="consultPrice"></p>
+  <p>Compras e pagamento Pix em configuração. Para atendimento, use o suporte no Discord.</p>
+  <a class="btn" href="https://discord.com/channels/1582216507453087816" target="_blank" rel="noopener noreferrer">Abrir Discord</a>
+  <form method="dialog" style="margin-top:12px"><button class="btn outline">Fechar</button></form>
+</dialog>
 <dialog id="loginBox">
 
   <h2>🐎 SENSI CAVALA STORE</h2>
@@ -733,8 +741,10 @@ function mostrarProdutos(snapshot) {
     botao.textContent = "Consultar";
 
     botao.onclick = () => {
-      abrirConta();
-      message("Atendimento para: " + (produto.nome || "Produto"));
+      el("consultName").textContent = produto.nome || "Produto";
+      el("consultDescription").textContent = produto.descricao || "";
+      el("consultPrice").textContent = formatarPreco(produto.preco);
+      el("consultBox").showModal();
     };
 
     card.append(
