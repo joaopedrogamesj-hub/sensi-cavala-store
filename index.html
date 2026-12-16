@@ -377,7 +377,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #ff92
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap"><section style="padding:16px;margin:16px 0;border:1px solid #78333c;border-radius:14px;background:#211518"><h2>🎮 Minha conta Discord</h2><button class="btn" id="discordLink" disabled>VINCULAR DISCORD</button><p id="discordStatus" aria-live="polite">Consultando conexão...</p></section>
 
 <section class="hero">
   <div>
@@ -646,7 +646,17 @@ el("logoutBtn").onclick = async () => {
   }
 };
 
+const discordButton=document.getElementById('discordLink'),discordStatus=document.getElementById('discordStatus');
+const discordApi='https://sensi-cavala-bo-production.up.railway.app/api/discord/';
+async function atualizarDiscord(user){
+ discordButton.disabled=true;discordButton.textContent='VINCULAR DISCORD';discordButton.style.background='';
+ if(!user)return;
+ try{const token=await user.getIdToken();const r=await fetch(discordApi+'status',{headers:{Authorization:'Bearer '+token},cache:'no-store'});if(!r.ok)throw Error('status');const d=await r.json();if(auth.currentUser?.uid!==user.uid)return;
+ discordButton.disabled=d.linked;discordButton.textContent=d.linked?'✓ CONTA VINCULADA':'VINCULAR DISCORD';discordButton.style.background=d.linked?'#16803d':'#b91c1c';discordStatus.textContent=d.linked?'Discord conectado.':'Conecte sua conta para receber seus produtos.';}catch(e){discordStatus.textContent='Não foi possível consultar a conexão. Tente novamente.';discordButton.disabled=false;}
+}
+discordButton.onclick=async()=>{const user=auth.currentUser;if(!user)return;discordButton.disabled=true;try{const r=await fetch(discordApi+'link',{method:'POST',headers:{Authorization:'Bearer '+await user.getIdToken()}});if(!r.ok)throw Error('link');const d=await r.json();const u=new URL(d.url);if(u.origin!=='https://discord.com')throw Error('url');location.assign(u.href);}catch(e){discordStatus.textContent='Não foi possível iniciar a autorização. Verifique seu e-mail e tente novamente.';discordButton.disabled=false;}};
 onAuthStateChanged(auth, user => {
+ atualizarDiscord(user);
   document.body.classList.toggle("login-required",!user);
   if(box.open)box.close();
   if(stopCatalogo){stopCatalogo();stopCatalogo=null;}
